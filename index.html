@@ -89,4 +89,4 @@ function exportSave(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"ap
 function resetGame(){if(confirm("تمام پیشرفت ذخیره‌شده پاک شود؟")){localStorage.removeItem("clubyno-save");location.reload()}}
 try{let s=JSON.parse(localStorage.getItem("clubyno-save"));if(s)state={...state,...s}}catch(e){}
 render();document.getElementById("clock").textContent="00:00";
-</script><script src="./match-engine.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./app-backend.js?v=authfix20261224"></script></body></html>
+</script><script src="./match-engine.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./app-backend.js?v=signup-phone-clubname"></script></body></html>
