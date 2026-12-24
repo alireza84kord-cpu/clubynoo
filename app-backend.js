@@ -101,12 +101,12 @@
   $("logoutBtn").addEventListener("click",async()=>{await sb.auth.signOut();currentUser=null;currentClub=null;showGate("auth");updateAuthMode();});
   const oldSaveClub=window.saveClub;
   window.saveClub=async function(){
-    oldSaveClub();
-    if(!currentClub)return;
+    const saved=oldSaveClub();
+    if(saved===false||!currentClub)return;
     const patch={name:state.club,stadium_name:state.stadium,city:$("clubName")?.dataset.city||currentClub.city};
     const {error}=await sb.from("clubs").update(patch).eq("id",currentClub.id);
     if(error)message("authMessage","ذخیره آنلاین نام باشگاه ناموفق بود: "+error.message,true);
-    else currentClub={...currentClub,...patch};
+    else {const profileUpdate=await sb.from("profiles").update({display_name:patch.name}).eq("id",currentUser.id);if(profileUpdate.error)message("authMessage","نام باشگاه ذخیره شد اما همگام‌سازی نام حساب ناموفق بود: "+profileUpdate.error.message,true);currentClub={...currentClub,...patch};}
   };
   window.uploadClubProfile=async function(){
     const file=$("clubProfileFile")?.files?.[0];
