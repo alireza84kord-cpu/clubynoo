@@ -1,119 +1,33 @@
-/* CLUBYNO social hub v3: reliable history + realtime merge + channel permissions */
+/* CLUBYNO messenger v4 */
 (()=> {
- const $=id=>document.getElementById(id);
- let sb=null,user=null,activeRoom=null,activeChannel=null,rooms=[],memberRole=null;
- let messageMap=new Map(),loadingRoomId=null;
+ const $=id=>document.getElementById(id);let sb,user,activeRoom=null,activeChannel=null,rooms=[],role=null,msgs=new Map(),mode="chats",profiles=new Map(),posts=[];
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const faDate=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"":d.toLocaleString("fa-IR",{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"});};
- function status(t){if($("socialStatus"))$("socialStatus").textContent=t;}
- function setComposer(){
-  const allowed=!!activeRoom&&(activeRoom.room_type!=="channel"||memberRole==="owner"||memberRole==="admin");
-  const input=$("socialBody"),send=$("socialSend");
-  if(input){input.disabled=!allowed;input.placeholder=!activeRoom?"ابتدا یک گفت‌وگو انتخاب کن":allowed?"پیامت را بنویس...":"این کانال فقط برای مدیران قابل ارسال است.";}
-  if(send)send.disabled=!allowed;
- }
- async function boot(){
-  const backend=window.clubynoBackend;
-  if(!backend?.client||!backend.user)return setTimeout(boot,700);
-  sb=backend.client;user=backend.user;
-  $("socialCreate").onclick=createRoom;$("socialDm").onclick=createDm;$("socialRefresh").onclick=loadRooms;$("socialSend").onclick=sendMessage;
-  $("socialBody").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
-  await loadRooms();
- }
- async function loadRooms(){
-  if(!sb||!user)return;
-  $("socialRooms").textContent="در حال دریافت فهرست...";
-  try{
-   const {data:mine,error:me}=await sb.from("social_room_members").select("room_id,member_role").eq("user_id",user.id);
-   if(me)throw me;
-   const mineIds=(mine||[]).map(x=>x.room_id);
-   const {data:publicRooms,error:pe}=await sb.from("social_rooms").select("id,room_type,title,owner_id,visibility,created_at,updated_at").eq("visibility","public").order("updated_at",{ascending:false}).limit(100);
-   if(pe)throw pe;
-   const {data:privateRooms,error:pr}=mineIds.length?await sb.from("social_rooms").select("id,room_type,title,owner_id,visibility,created_at,updated_at").in("id",mineIds):{data:[],error:null};
-   if(pr)throw pr;
-   const map=new Map();[...(publicRooms||[]),...(privateRooms||[])].forEach(r=>map.set(r.id,r));
-   rooms=[...map.values()].sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at));
-   if(!rooms.length){$("socialRooms").innerHTML='<div class="empty">هنوز گفت‌وگویی نیست؛ یک گروه بساز یا به کسی پیام بده.</div>';return;}
-   const joined=new Set(mineIds);
-   $("socialRooms").innerHTML=rooms.map(r=>'<button class="social-room '+(activeRoom?.id===r.id?'active':'')+'" data-room="'+r.id+'"><b>'+({dm:"✉ پیام خصوصی",group:"👥 گروه",channel:"📢 کانال"}[r.room_type]||"گفت‌وگو")+'</b> '+esc(r.title||"گفت‌وگوی خصوصی")+'<small>'+(joined.has(r.id)?"عضو هستی":"عمومی · برای ورود انتخاب کن")+'</small></button>').join("");
-   $("socialRooms").querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>openRoom(b.dataset.room));
-  }catch(e){$("socialRooms").textContent="خطا در دریافت گفت‌وگوها: "+(e.message||e);}
- }
- async function createRoom(){
-  const title=$("socialTitle").value.trim(),kind=$("socialKind").value;
-  if(title.length<2||title.length>60)return status("نام گروه یا کانال باید ۲ تا ۶۰ نویسه باشد.");
-  const btn=$("socialCreate");btn.disabled=true;
-  try{
-   const {data:roomId,error}=await sb.rpc("create_social_room",{p_room_type:kind,p_title:title});
-   if(error)throw error;
-   $("socialTitle").value="";status(kind==="channel"?"کانال ساخته شد؛ فقط مدیران کانال می‌توانند پیام بفرستند.":"گروه ساخته شد.");await loadRooms();await openRoom(roomId);
-  }catch(e){status("ساخت انجام نشد: "+e.message);}finally{btn.disabled=false;}
- }
- async function createDm(){
-  const username=$("dmUsername").value.trim().toLowerCase();
-  if(!/^[a-z0-9_]{3,20}$/.test(username))return status("نام کاربری معتبر وارد کن.");
-  const btn=$("socialDm");btn.disabled=true;
-  try{
-   const {data:roomId,error}=await sb.rpc("create_social_dm",{p_username:username});
-   if(error)throw error;
-   $("dmUsername").value="";status("گفت‌وگوی خصوصی آماده است.");await loadRooms();await openRoom(roomId);
-  }catch(e){status("شروع پیام خصوصی ناموفق بود: "+e.message);}finally{btn.disabled=false;}
- }
- async function openRoom(id){
-  const room=rooms.find(x=>x.id===id);if(!room)return;
-  const {data:membership,error:me}=await sb.from("social_room_members").select("room_id,member_role").eq("room_id",id).eq("user_id",user.id).maybeSingle();
-  if(me)return status(me.message);
-  let role=membership?.member_role||null;
-  if(!membership){
-   if(room.visibility!=="public")return status("این گفت‌وگو خصوصی است.");
-   const {error}=await sb.from("social_room_members").insert({room_id:id,user_id:user.id,member_role:"member"});
-   if(error)return status("عضویت انجام نشد: "+error.message);
-   role="member";
-  }
-  activeRoom=room;memberRole=role;messageMap=new Map();loadingRoomId=id;
-  $("socialActiveTitle").textContent=({dm:"پیام خصوصی",group:"گروه",channel:"کانال"}[room.room_type]||"گفت‌وگو")+" · "+(room.title||"خصوصی");
-  $("socialRooms").querySelectorAll("[data-room]").forEach(b=>b.classList.toggle("active",b.dataset.room===id));
-  if(activeChannel){await sb.removeChannel(activeChannel);activeChannel=null;}
-  setComposer();
-  activeChannel=sb.channel("clubyno-room-"+id)
-   .on("postgres_changes",{event:"INSERT",schema:"public",table:"social_messages",filter:"room_id=eq."+id},payload=>{
-    if(activeRoom?.id!==id||!payload.new)return;
-    messageMap.set(String(payload.new.id),payload.new);renderMessages();
-   })
-   .subscribe((state)=>{if(state==="CHANNEL_ERROR"||state==="TIMED_OUT")status("اتصال زنده چت قطع شد؛ دکمه تازه‌سازی را بزن.");});
-  await loadMessages(id);
- }
- function renderMessages(){
-  if(!$("socialMessages"))return;
-  const data=[...messageMap.values()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)).slice(-100);
-  $("socialMessages").innerHTML="";
-  data.forEach(m=>{
-   const el=document.createElement("div");el.id="msg-"+m.id;el.className="social-message"+(m.sender_id===user.id?" mine":"");
-   el.innerHTML=esc(m.body)+'<small>'+(m.sender_id===user.id?"شما":"عضو باشگاه")+" · "+faDate(m.created_at)+"</small>";
-   $("socialMessages").appendChild(el);
-  });
-  if(!data.length)$("socialMessages").innerHTML='<div class="empty">اولین پیام را تو بفرست!</div>';
-  $("socialMessages").scrollTop=$("socialMessages").scrollHeight;
- }
- async function loadMessages(id=activeRoom?.id){
-  if(!id)return;
-  $("socialMessages").innerHTML='<div class="empty">در حال دریافت پیام‌ها...</div>';
-  const {data,error}=await sb.from("social_messages").select("id,room_id,sender_id,body,created_at").eq("room_id",id).order("created_at",{ascending:true}).limit(100);
-  if(activeRoom?.id!==id)return;
-  if(error){$("socialMessages").textContent="خطا: "+error.message;return;}
-  (data||[]).forEach(m=>messageMap.set(String(m.id),m));
-  loadingRoomId=null;renderMessages();
- }
- async function sendMessage(){
-  if(!activeRoom)return status("ابتدا یک گفت‌وگو انتخاب کن.");
-  if(activeRoom.room_type==="channel"&&memberRole!=="owner"&&memberRole!=="admin")return status("ارسال پیام در کانال فقط برای مدیران مجاز است.");
-  const body=$("socialBody").value.trim();if(!body)return;
-  const btn=$("socialSend");btn.disabled=true;
-  try{
-   const {error}=await sb.from("social_messages").insert({room_id:activeRoom.id,sender_id:user.id,body});
-   if(error)throw error;
-   $("socialBody").value="";status("پیام ارسال شد.");
-  }catch(e){status("ارسال پیام ناموفق بود: "+e.message);}finally{setComposer();}
- }
+ const dt=v=>new Date(v).toLocaleString("fa-IR",{hour:"2-digit",minute:"2-digit",month:"short",day:"numeric"});
+ const say=t=>{if($("socialStatus"))$("socialStatus").textContent=t;};
+ function style(){if($("cxStyle"))return;let s=document.createElement("style");s.id="cxStyle";s.textContent=".cxnav{display:flex;gap:6px;overflow:auto;margin:0 0 12px;padding:8px;background:#142236;border:1px solid #2b4058;border-radius:15px}.cxnav button{flex:1;min-width:70px;padding:11px 8px;border-radius:10px;background:transparent;color:#b8c8d8}.cxnav button.on{background:#24465a;color:#a6f1d7}.cxpage{display:none;border:1px solid #2b4058;border-radius:18px;background:#172436;padding:14px;min-height:500px}.cxpage.on{display:block}.cxcard{padding:14px;background:#1d2d42;border:1px solid #30445a;border-radius:14px;margin:12px 0}.cxrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cxrow>*{min-width:0}.cxmedia{width:100%;max-height:430px;object-fit:contain;border-radius:12px;margin-top:8px;background:#0d1624}.cxuser{display:flex;align-items:center;gap:9px;margin-bottom:10px}.cxmuted{color:#9fb0c4;font-size:11px}.cxstory{min-width:72px;background:none;color:white;text-align:center}.cxstory img{width:58px;height:58px;border-radius:50%;border:2px solid #65d8ae;padding:2px;object-fit:cover}.cxcomment{display:flex;gap:6px;margin-top:8px}.cxcomment input{flex:1}.cxresult{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:#1d2d42;border-radius:12px;margin:8px 0}.cxprofile{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cxprofile label{font-size:11px}.cxprofile .full{grid-column:1/-1}@media(max-width:620px){.cxpage{padding:10px}.cxnav button{font-size:11px;padding:10px 5px}.cxprofile{grid-template-columns:1fr}.cxprofile .full{grid-column:auto}}";document.head.appendChild(s);}
+ function pages(){if($("cxNav"))return;let nav=document.createElement("nav");nav.id="cxNav";nav.className="cxnav";nav.innerHTML='<button data-mode="chats" class="on">گفتگوها</button><button data-mode="feed">روبینو</button><button data-mode="find">جست‌وجو</button><button data-mode="me">پروفایل</button>';$(".topbar").after(nav);let p=document.createElement("div");p.id="cxPages";p.innerHTML='<section id="cx-feed" class="cxpage"><h2>روبینو</h2><div id="cxStories" class="cxrow" style="overflow:auto;margin:12px 0"></div><div class="cxcard"><textarea id="cxPostText" class="field" maxlength="4000" placeholder="چه چیزی می‌خواهی به اشتراک بگذاری؟"></textarea><div class="cxrow" style="margin-top:8px"><input id="cxPostFile" class="field" type="file" accept="image/*,video/mp4,video/webm"><select id="cxVisibility" class="field"><option value="public">عمومی</option><option value="followers">دنبال‌کنندگان</option></select><button id="cxPublish" class="primary">انتشار پست</button><button id="cxStory" class="ghost">استوری ۲۴ساعته</button></div><div id="cxFeedStatus" class="message"></div></div><div id="cxFeed"></div></section><section id="cx-find" class="cxpage"><h2>جست‌وجو</h2><div class="cxrow"><input id="cxSearch" class="field" placeholder="نام کاربری"><button id="cxSearchBtn" class="primary">جست‌وجو</button></div><div id="cxUsers"></div><h3>گروه‌ها و کانال‌های عمومی</h3><div id="cxPublic"></div></section><section id="cx-me" class="cxpage"><h2>پروفایل من</h2><div id="cxProfile"></div></section>';$(".workspace").after(p);nav.querySelectorAll("button").forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));$("cxPublish").onclick=publish;$("cxStory").onclick=story;$("cxSearchBtn").onclick=searchUsers;$("cxSearch").onkeydown=e=>{if(e.key==="Enter")searchUsers();};}
+ function switchMode(m){mode=m;$("cxNav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));$(".workspace").style.display=m==="chats"?"grid":"none";["feed","find","me"].forEach(x=>$("cx-"+x).classList.toggle("on",x===m));if(m==="feed"){loadStories();loadFeed();}if(m==="find")publicRooms();if(m==="me")myProfile();}
+ function composer(){let ok=!!activeRoom&&(activeRoom.room_type!=="channel"||role==="owner"||role==="admin");$("socialBody").disabled=!ok;$("socialSend").disabled=!ok;$("socialBody").placeholder=!activeRoom?"ابتدا یک گفتگو انتخاب کن":ok?"پیامت را بنویس...":"فقط مدیران کانال می‌توانند پیام بفرستند.";}
+ async function boot(){let b=window.clubynoBackend;if(!b?.client||!b.user)return setTimeout(boot,500);sb=b.client;user=b.user;style();pages();$("socialCreate").onclick=createRoom;$("socialDm").onclick=createDm;$("socialRefresh").onclick=loadRooms;$("socialSend").onclick=send;$("socialBody").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}};$("socialRooms").addEventListener("click",e=>{let b=e.target.closest("[data-room]");if(b)openRoom(b.dataset.room);});await loadRooms();switchMode("chats");}
+ async function loadRooms(){try{let {data:m,error}=await sb.from("social_room_members").select("room_id,member_role").eq("user_id",user.id);if(error)throw error;let ids=(m||[]).map(x=>x.room_id);let {data:a,error:ae}=await sb.from("social_rooms").select("*").eq("visibility","public").order("updated_at",{ascending:false}).limit(100);if(ae)throw ae;let {data:b,error:be}=ids.length?await sb.from("social_rooms").select("*").in("id",ids):{data:[],error:null};if(be)throw be;let map=new Map();[...(a||[]),...(b||[])].forEach(x=>map.set(x.id,x));rooms=[...map.values()].sort((x,y)=>new Date(y.updated_at)-new Date(x.updated_at));$("socialRooms").innerHTML=rooms.map(r=>'<button class="social-room '+(activeRoom?.id===r.id?"active":"")+'" data-room="'+r.id+'"><b>'+({dm:"✉ پیام خصوصی",group:"👥 گروه",channel:"📢 کانال"}[r.room_type]||"گفتگو")+'</b> '+esc(r.title||"خصوصی")+'</button>').join("")||'<div class="empty">هنوز گفتگویی نیست.</div>';}catch(e){$("socialRooms").textContent=e.message;}}
+ async function createRoom(){let title=$("socialTitle").value.trim(),kind=$("socialKind").value;if(title.length<2)return say("نام گروه یا کانال کوتاه است.");let {data,error}=await sb.rpc("create_social_room",{p_room_type:kind,p_title:title});if(error)return say(error.message);$("socialTitle").value="";await loadRooms();openRoom(data);}
+ async function createDm(){let name=$("dmUsername").value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(name))return say("نام کاربری معتبر وارد کن.");let {data,error}=await sb.rpc("create_social_dm",{p_username:name});if(error)return say(error.message);$("dmUsername").value="";await loadRooms();openRoom(data);}
+ async function openRoom(id){let room=rooms.find(x=>x.id===id);if(!room)return;let {data:m,error}=await sb.from("social_room_members").select("member_role").eq("room_id",id).eq("user_id",user.id).maybeSingle();if(error)return say(error.message);role=m?.member_role;if(!m){if(room.visibility!=="public")return say("گفتگو خصوصی است.");let j=await sb.from("social_room_members").insert({room_id:id,user_id:user.id,member_role:"member"});if(j.error)return say(j.error.message);role="member";}activeRoom=room;msgs.clear();$("socialActiveTitle").textContent=(room.title||"گفتگوی خصوصی");$("socialRooms").querySelectorAll("[data-room]").forEach(b=>b.classList.toggle("active",b.dataset.room===id));if(activeChannel)await sb.removeChannel(activeChannel);composer();activeChannel=sb.channel("room-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"social_messages",filter:"room_id=eq."+id},p=>{if(activeRoom?.id===id&&p.new){msgs.set(String(p.new.id),p.new);renderMsgs();}}).subscribe();await loadMsgs(id);}
+ async function loadMsgs(id){$("socialMessages").innerHTML='<div class="empty">در حال بارگذاری...</div>';let {data,error}=await sb.from("social_messages").select("id,room_id,sender_id,body,created_at,message_type,attachment_path,file_name").eq("room_id",id).is("deleted_at",null).order("created_at").limit(100);if(activeRoom?.id!==id)return;if(error)return $("socialMessages").textContent=error.message;(data||[]).forEach(m=>msgs.set(String(m.id),m));renderMsgs();}
+ async function renderMsgs(){let list=[...msgs.values()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));$("socialMessages").innerHTML="";for(let m of list){let body=esc(m.body);if(m.attachment_path){let {data}=await sb.storage.from("clubyno-chat").createSignedUrl(m.attachment_path,3600);if(data?.signedUrl){let u=esc(data.signedUrl);body+=m.message_type==="image"?'<img src="'+u+'">':m.message_type==="video"?'<video controls src="'+u+'"></video>':m.message_type==="audio"?'<audio controls src="'+u+'"></audio>':'<a class="message-file" href="'+u+'" target="_blank">📎 '+esc(m.file_name||"فایل")+'</a>';}}let el=document.createElement("div");el.className="social-message"+(m.sender_id===user.id?" mine":"");el.innerHTML=body+'<small>'+(m.sender_id===user.id?"شما":"عضو گفتگو")+" · "+dt(m.created_at)+'</small>';$("socialMessages").appendChild(el);}if(!list.length)$("socialMessages").innerHTML='<div class="empty">اولین پیام را بفرست!</div>';$("socialMessages").scrollTop=$("socialMessages").scrollHeight;}
+ async function send(){if(!activeRoom)return;let body=$("socialBody").value.trim();if(!body)return;let {error}=await sb.from("social_messages").insert({room_id:activeRoom.id,sender_id:user.id,body,message_type:"text"});if(error)return say(error.message);$("socialBody").value="";say("پیام ارسال شد.");composer();}
+ async function getProfiles(ids){let missing=[...new Set(ids)].filter(x=>x&&!profiles.has(x));if(!missing.length)return;let {data}=await sb.from("profiles").select("id,username,display_name,avatar_url,bio,website").in("id",missing);(data||[]).forEach(x=>profiles.set(x.id,x));}
+ async function publish(){let body=$("cxPostText").value.trim(),file=$("cxPostFile").files[0];if(!body&&!file)return $("cxFeedStatus").textContent="متن یا رسانه انتخاب کن.";try{let path=null,type="none";if(file){if(file.size>100*1024*1024)throw Error("حداکثر حجم ۱۰۰ مگابایت است.");type=file.type.startsWith("video/")?"video":"image";path=user.id+"/posts/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");let u=await sb.storage.from("clubyno-social").upload(path,file,{contentType:file.type});if(u.error)throw u.error;}let r=await sb.from("social_posts").insert({user_id:user.id,body,media_path:path,media_type:type,visibility:$("cxVisibility").value});if(r.error)throw r.error;$("cxPostText").value="";$("cxPostFile").value="";$("cxFeedStatus").textContent="پست منتشر شد.";loadFeed();}catch(e){$("cxFeedStatus").textContent=e.message;}}
+ async function story(){let file=$("cxPostFile").files[0];if(!file)return $("cxFeedStatus").textContent="برای استوری عکس یا ویدئو انتخاب کن.";try{let path=user.id+"/stories/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),type=file.type.startsWith("video/")?"video":"image";let u=await sb.storage.from("clubyno-social").upload(path,file,{contentType:file.type});if(u.error)throw u.error;let r=await sb.from("social_stories").insert({user_id:user.id,media_path:path,media_type:type,caption:$("cxPostText").value.trim()});if(r.error)throw r.error;$("cxPostFile").value="";$("cxPostText").value="";$("cxFeedStatus").textContent="استوری تا ۲۴ ساعت نمایش داده می‌شود.";loadStories();}catch(e){$("cxFeedStatus").textContent=e.message;}}
+ async function loadFeed(){let {data,error}=await sb.from("social_posts").select("id,user_id,body,media_path,media_type,created_at").order("created_at",{ascending:false}).limit(50);if(error)return $("cxFeed").textContent=error.message;posts=data||[];await getProfiles(posts.map(p=>p.user_id));let ids=posts.map(p=>p.id),likes=[],comments=[];if(ids.length){let [l,c]=await Promise.all([sb.from("social_post_likes").select("post_id,user_id").in("post_id",ids),sb.from("social_post_comments").select("id,post_id,user_id,body,created_at").in("post_id",ids).order("created_at")]);likes=l.data||[];comments=c.data||[];await getProfiles(comments.map(c=>c.user_id));}let mine=new Set(likes.filter(x=>x.user_id===user.id).map(x=>x.post_id));$("cxFeed").innerHTML=posts.map(p=>{let u=profiles.get(p.user_id)||{},cs=comments.filter(c=>c.post_id===p.id),media="";if(p.media_path){let url=sb.storage.from("clubyno-social").getPublicUrl(p.media_path).data.publicUrl;media=p.media_type==="video"?'<video class="cxmedia" controls src="'+esc(url)+'"></video>':'<img class="cxmedia" src="'+esc(url)+'">';}return '<article class="cxcard" data-post="'+p.id+'"><div class="cxuser"><div class="avatar">'+esc((u.display_name||u.username||"C")[0])+'</div><div><b>'+esc(u.display_name||u.username||"کاربر")+'</b><div class="cxmuted">@'+esc(u.username||"")+' · '+dt(p.created_at)+'</div></div></div><div style="white-space:pre-wrap;line-height:2">'+esc(p.body)+'</div>'+media+'<div class="cxrow" style="margin-top:10px"><button class="ghost" data-like="'+p.id+'">'+(mine.has(p.id)?"♥ پسندیدم":"♡ پسندیدن")+" "+likes.filter(x=>x.post_id===p.id).length+'</button><button class="ghost" data-delete="'+p.id+'">حذف (اگر پست خودت است)</button></div><div class="cxmuted" style="margin-top:8px">'+cs.slice(-4).map(c=>{let x=profiles.get(c.user_id)||{};return '<div><b>'+esc(x.display_name||x.username||"کاربر")+'</b>: '+esc(c.body)+'</div>';}).join("")+'</div><div class="cxcomment"><input class="field" data-comment="'+p.id+'" placeholder="نظر بنویس"><button class="ghost" data-sendcomment="'+p.id+'">ارسال</button></div></article>';}).join("")||'<div class="empty">هنوز پستی نیست. اولین پست را منتشر کن.</div>';$("cxFeed").querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>like(+b.dataset.like));$("cxFeed").querySelectorAll("[data-sendcomment]").forEach(b=>b.onclick=()=>comment(+b.dataset.sendcomment));$("cxFeed").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>delPost(+b.dataset.delete));}
+ async function like(id){let q=await sb.from("social_post_likes").select("post_id").eq("post_id",id).eq("user_id",user.id).maybeSingle();if(q.error)return say(q.error.message);let r=q.data?await sb.from("social_post_likes").delete().eq("post_id",id).eq("user_id",user.id):await sb.from("social_post_likes").insert({post_id:id,user_id:user.id});if(r.error)return say(r.error.message);loadFeed();}
+ async function comment(id){let input=$("cxFeed").querySelector('[data-comment="'+id+'"]'),body=input.value.trim();if(!body)return;let r=await sb.from("social_post_comments").insert({post_id:id,user_id:user.id,body});if(r.error)return say(r.error.message);loadFeed();}
+ async function delPost(id){let r=await sb.from("social_posts").delete().eq("id",id).eq("user_id",user.id);if(r.error)return say(r.error.message);loadFeed();}
+ async function loadStories(){let {data,error}=await sb.from("social_stories").select("id,user_id,media_path,media_type,caption,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(40);if(error)return $("cxStories").textContent=error.message;await getProfiles((data||[]).map(x=>x.user_id));$("cxStories").innerHTML=(data||[]).map(s=>{let p=profiles.get(s.user_id)||{},url=sb.storage.from("clubyno-social").getPublicUrl(s.media_path).data.publicUrl;return '<button class="cxstory" data-story="'+s.id+'"><img src="'+esc(url)+'"><small>'+esc(p.display_name||p.username||"کاربر")+'</small></button>';}).join("")||'<span class="cxmuted">هنوز استوری وجود ندارد.</span>';$("cxStories").querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>viewStory(+b.dataset.story,data));}
+ async function viewStory(id,data){let s=data.find(x=>x.id===id);if(!s)return;let url=sb.storage.from("clubyno-social").getPublicUrl(s.media_path).data.publicUrl;await sb.from("social_story_views").upsert({story_id:id,viewer_id:user.id},{onConflict:"story_id,viewer_id"});let d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:90;background:#000e;display:grid;place-items:center;padding:20px";d.innerHTML='<div class="cxcard" style="max-width:650px;width:100%;text-align:center">'+(s.media_type==="video"?'<video controls autoplay class="cxmedia" src="'+esc(url)+'"></video>':'<img class="cxmedia" src="'+esc(url)+'">')+'<p>'+esc(s.caption)+'</p><button class="primary">بستن</button></div>';d.querySelector("button").onclick=()=>d.remove();document.body.appendChild(d);}
+ async function searchUsers(){let q=$("cxSearch").value.trim();if(q.length<2)return $("cxUsers").textContent="حداقل دو حرف وارد کن.";let {data,error}=await sb.from("profiles").select("id,username,display_name,bio").ilike("username","%"+q+"%").neq("id",user.id).limit(20);if(error)return $("cxUsers").textContent=error.message;$("cxUsers").innerHTML=(data||[]).map(p=>'<div class="cxresult"><div><b>'+esc(p.display_name||p.username)+'</b><div class="cxmuted">@'+esc(p.username)+' '+esc(p.bio||"")+'</div></div><button class="primary" data-follow="'+p.id+'">دنبال‌کردن</button><button class="ghost" data-dm="'+esc(p.username)+'">پیام</button></div>').join("")||"کاربری پیدا نشد.";$("cxUsers").querySelectorAll("[data-follow]").forEach(b=>b.onclick=async()=>{let r=await sb.from("social_follows").insert({follower_id:user.id,following_id:b.dataset.follow});if(r.error&&r.error.code!=="23505")return say(r.error.message);b.textContent="دنبال می‌کنی";b.disabled=true;});$("cxUsers").querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{$("dmUsername").value=b.dataset.dm;switchMode("chats");createDm();});}
+ async function publicRooms(){let {data,error}=await sb.from("social_rooms").select("id,room_type,title").eq("visibility","public").in("room_type",["group","channel"]).order("created_at",{ascending:false}).limit(50);if(error)return $("cxPublic").textContent=error.message;$("cxPublic").innerHTML=(data||[]).map(r=>'<div class="cxresult"><b>'+esc(r.room_type==="channel"?"📢 ":"👥 ")+esc(r.title||"بدون نام")+'</b><button class="primary" data-join="'+r.id+'">عضویت</button></div>').join("")||"گروه عمومی‌ای نیست.";$("cxPublic").querySelectorAll("[data-join]").forEach(b=>b.onclick=async()=>{await loadRooms();switchMode("chats");openRoom(b.dataset.join);});}
+ async function myProfile(){let {data:p,error}=await sb.from("profiles").select("username,display_name,avatar_url,bio,website").eq("id",user.id).maybeSingle();if(error)return $("cxProfile").textContent=error.message;let [f,g]=await Promise.all([sb.from("social_follows").select("*",{count:"exact",head:true}).eq("following_id",user.id),sb.from("social_follows").select("*",{count:"exact",head:true}).eq("follower_id",user.id)]);$("cxProfile").innerHTML='<div class="cxcard"><div class="cxuser"><div class="avatar">'+esc((p.display_name||p.username)[0])+'</div><div><b>'+esc(p.display_name||p.username)+'</b><div class="cxmuted">@'+esc(p.username)+' · '+(f.count||0)+' دنبال‌کننده · '+(g.count||0)+' دنبال‌شونده</div></div></div></div><div class="cxprofile"><label>نام نمایشی<input id="cxName" class="field" value="'+esc(p.display_name||"")+'"></label><label>نام کاربری<input class="field" disabled value="@'+esc(p.username)+'"></label><label class="full">درباره من<textarea id="cxBio" class="field">'+esc(p.bio||"")+'</textarea></label><label class="full">وب‌سایت<input id="cxWeb" class="field" value="'+esc(p.website||"")+'"></label><label class="full">عکس پروفایل<input id="cxAvatar" class="field" type="file" accept="image/png,image/jpeg,image/webp"></label></div><button id="cxSave" class="primary" style="margin-top:12px">ذخیره پروفایل</button><div id="cxProfileMsg" class="message"></div>';$("cxSave").onclick=saveProfile;}
+ async function saveProfile(){try{let data={display_name:$("cxName").value.trim(),bio:$("cxBio").value.trim(),website:$("cxWeb").value.trim()},file=$("cxAvatar").files[0];if(file){if(file.size>5*1024*1024)throw Error("عکس حداکثر ۵ مگابایت باشد.");let path=user.id+"/avatar_"+Date.now()+"."+file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g,"");let u=await sb.storage.from("club-profiles").upload(path,file,{contentType:file.type});if(u.error)throw u.error;data.avatar_url=sb.storage.from("club-profiles").getPublicUrl(path).data.publicUrl;}let r=await sb.from("profiles").update(data).eq("id",user.id);if(r.error)throw r.error;window.clubynoProfile={...window.clubynoProfile,displayName:data.display_name};$("currentUsername").textContent=data.display_name+" · @"+window.clubynoProfile.username;$("cxProfileMsg").textContent="پروفایل ذخیره شد.";myProfile();}catch(e){$("cxProfileMsg").textContent=e.message;}}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
