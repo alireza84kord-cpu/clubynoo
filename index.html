@@ -21,6 +21,41 @@
 .gate-card .gate-main{background:#a6f36b;color:#102218}.gate-card .gate-switch{background:#203a30;color:#eaf6ed;border:1px solid #315545}
 .gate-message{min-height:24px;font-size:12px;line-height:1.9;margin-top:10px;color:#cce6d0}
 @media(max-width:520px){.gate-card{padding:18px}}
+
+/* CLUBYNO premium dashboard refresh */
+:root{--bg:#06110f;--panel:#0d211b;--panel2:#142d24;--line:#294b3b;--text:#f4f8f2;--muted:#a3b8aa;--green:#b7f36b;--lime:#d8ff9b;--gold:#f3c76c}
+body{background:radial-gradient(ellipse at 82% -8%,#315f3d 0,transparent 36%),radial-gradient(ellipse at 0% 50%,#102d25 0,transparent 42%),#06110f}
+.app{max-width:1520px;padding:24px}
+.top{padding:14px 18px;border:1px solid #294b3b;border-radius:20px;background:linear-gradient(100deg,#122b21dd,#0a1b16ee);box-shadow:0 12px 40px #0005}
+.logo{box-shadow:0 8px 24px #a6f36b33;border:1px solid #d8ff9b66}
+.brand h1{letter-spacing:2px;font-size:23px}
+.layout{grid-template-columns:245px minmax(0,1fr);gap:20px}
+.side{background:linear-gradient(180deg,#10251d,#0a1915);border-color:#31513f;box-shadow:0 18px 45px #0004;padding:16px}
+.side .group{font-size:10px;letter-spacing:1px;color:#8aa995}
+.side button{padding:14px 13px;border:1px solid transparent;transition:.2s;font-size:13px}
+.side button.active,.side button:hover{background:linear-gradient(100deg,#294b35,#1b3528);border-color:#527448;color:#d8ff9b;box-shadow:inset -3px 0 #b7f36b}
+.hero{position:relative;overflow:hidden;min-height:188px;padding:30px;border-radius:24px;background:linear-gradient(105deg,#163d2b 0%,#102a20 58%,#102018 100%);border:1px solid #557849;box-shadow:0 18px 42px #0005}
+.hero:before{content:"";position:absolute;inset:0 0 0 42%;opacity:.25;background:repeating-linear-gradient(90deg,#8be06b22 0 48px,transparent 48px 96px);transform:skewX(-18deg)}
+.hero:after{content:"";position:absolute;left:8%;top:18%;width:210px;height:130px;border:2px solid #d7f3c055;border-radius:5px;opacity:.5;background:linear-gradient(90deg,transparent 49.5%,#d7f3c055 50%,transparent 50.5%),radial-gradient(circle at center,transparent 0 27px,#d7f3c055 28px 29px,transparent 30px)}
+.hero>div,.hero>button{position:relative;z-index:1}
+.hero h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.4px}
+.hero p{font-size:14px;max-width:560px;line-height:2}
+.primary{background:linear-gradient(135deg,#d9ff9b,#9bdf54);box-shadow:0 6px 18px #a6f36b26;transition:transform .18s,filter .18s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.ghost{background:linear-gradient(135deg,#203d30,#142b22);border-color:#345744}
+.stats{gap:14px}
+.stat{position:relative;overflow:hidden;padding:19px;border-radius:18px;background:linear-gradient(145deg,#173327,#0d2119);border-color:#31523e;box-shadow:0 12px 28px #0003}
+.stat:after{content:"";position:absolute;width:90px;height:90px;left:-32px;top:-35px;border-radius:50%;background:#b7f36b0d}
+.stat small{font-size:12px}.stat strong{font-size:28px;color:#f1f8ed}.stat em{font-size:11px}
+.panel{padding:20px;border-radius:19px;background:linear-gradient(145deg,#12291f,#0b1c16);border-color:#294b3b;box-shadow:0 12px 30px #0003}
+.panel h3{font-size:17px;color:#eff8ed}.grid{gap:16px}
+.match{border:1px solid #294b3b;background:linear-gradient(145deg,#0b1c16,#10271d)}
+.row{border-color:#254233}.pill{background:#294b35;color:#d8ff9b;border:1px solid #436b46}
+.field{background:#081711;border-color:#31513f}.table th{background:#14291f}
+.table td,.table th{padding:13px 10px}.empty{border:1px dashed #31513f;border-radius:14px}
+.toast{box-shadow:0 12px 30px #0007}#account .notice{border:1px solid #31513f}
+@media(max-width:850px){.app{padding:10px}.top{padding:11px;border-radius:15px}.layout{grid-template-columns:1fr}.side{border-radius:15px;padding:9px}.side button{padding:11px 12px}.hero{min-height:175px;padding:21px}.hero:after{left:2%;opacity:.22;width:130px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.panel{padding:15px}}
+@media(max-width:520px){.profile{gap:6px;font-size:11px}.brand h1{font-size:18px}.logo{width:40px;height:40px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h2{font-size:22px}.hero p{font-size:12px}}
 </style></head>
 <body><div id="accessGate">
   <section class="gate-card" id="authPanel">
@@ -46,9 +81,9 @@
 </div><div class="app">
 <header class="top"><div class="brand"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>مدیریت باشگاه فوتبال</small></div></div><div class="profile"><span id="season">فصل ۱۴۰۵–۱۴۰۶</span><div class="avatar">م</div><span id="clubIdentity">مدیر باشگاه</span><button class="ghost" id="logoutBtn" style="padding:7px 10px">خروج</button></div></header>
 <div class="layout"><nav class="side">
-<div class="group">باشگاه</div><button class="active" data-tab="home">⌂　داشبورد</button><button data-tab="squad">♟　ترکیب و بازیکنان</button><button data-tab="tactics">⚽　تاکتیک تیم</button><button data-tab="match">▣　مسابقه زنده</button><div class="group">رقابت‌ها</div><button data-tab="fixtures">▤　مسابقات و جدول</button><button data-tab="transfer">⇄　نقل‌وانتقالات</button><div class="group">مدیریت</div><button data-tab="club">♜　باشگاه و ورزشگاه</button><button data-tab="account">⚙　ذخیره و تنظیمات</button></nav>
+<div class="group">باشگاه</div><button class="active" data-tab="home">⌂　داشبورد</button><button data-tab="squad">♟　ترکیب و بازیکنان</button><button data-tab="tactics">⚽　تاکتیک تیم</button><button data-tab="match">▣　مسابقه زنده</button><div class="group">رقابت‌ها</div><button data-tab="fixtures">▤　مسابقات و جدول</button><button data-tab="transfer">⇄　نقل‌وانتقالات</button><div class="group">مدیریت</div><button data-tab="club">♜　باشگاه و ورزشگاه</button><button data-tab="account">⚙　تنظیمات</button></nav>
 <main class="content">
-<section class="tab active" id="home"><div class="hero"><div><h2 id="clubTitle">به باشگاه خودت خوش آمدی!</h2><p>از اینجا مسیر ساخت یک باشگاه بزرگ را شروع کن.</p></div><button class="primary" onclick="showTab('club')">ساخت / ویرایش باشگاه</button></div>
+<section class="tab active" id="home"><div class="hero"><div><h2 id="clubTitle">به باشگاه خودت خوش آمدی!</h2><p>از اینجا مسیر ساخت یک باشگاه بزرگ را شروع کن.</p></div><button class="primary" onclick="showTab('club')">مدیریت باشگاه</button></div>
 <div class="stats"><div class="stat"><small>رتبه لیگ</small><strong>—</strong><em>هنوز لیگ آغاز نشده</em></div><div class="stat"><small>قدرت تیم</small><strong id="power">۶۸</strong><em>میانگین بازیکنان</em></div><div class="stat"><small>موجودی سکه</small><strong id="coins">۲۵٬۰۰۰</strong><em>بودجه آغازین</em></div><div class="stat"><small>هواداران</small><strong id="fans">۱٬۲۵۰</strong><em>دنبال‌کنندگان باشگاه</em></div></div>
 <div class="grid"><div class="panel"><h3>مسابقه بعدی</h3><div class="match"><div class="matchtop"><span id="nextOpponent">حریف هفته اول</span><span class="pill">لیگ دوستانه</span></div><div style="display:flex;justify-content:space-around;align-items:center;padding:12px"><div style="text-align:center"><div class="logo">C</div><small>باشگاه شما</small></div><div class="score">VS</div><div style="text-align:center"><div class="logo" style="background:#344a65;color:white">FC</div><small>آذرخش</small></div></div><button class="primary" style="width:100%" onclick="showTab('match')">ورود به مسابقه</button></div></div>
 <div class="panel"><h3>اخبار باشگاه</h3><div class="row"><span>به دنیای CLUBYNO خوش آمدی</span><span class="pill">جدید</span></div><div class="row"><span>ترکیب اولیه آماده انتخاب است</span><span class="muted">امروز</span></div><div class="row"><span>ورزشگاه خود را نام‌گذاری کن</span><span class="muted">مدیریت</span></div></div></div></section>
@@ -57,8 +92,8 @@
 <section class="tab" id="match"><div class="panel"><h3>مسابقه زنده — موتور آزمایشی ۵ دقیقه‌ای</h3><div class="match"><div class="matchtop"><b id="matchTeams">باشگاه شما　—　آذرخش</b><span id="clock" class="score">00:00</span></div><div style="text-align:center;font-size:32px;font-weight:bold;padding:10px"><span id="homeScore">0</span> : <span id="awayScore">0</span></div><div class="pitch" id="livePitch"><span class="pitch-label">CLUBYNO LIVE</span></div><div class="actions" style="margin:12px 0"><button class="primary" id="startMatch" onclick="startMatch()">▶ شروع مسابقه</button><button class="ghost" onclick="pauseMatch()">Ⅱ مکث</button><button class="ghost" onclick="resetMatch()">↻ شروع دوباره</button></div><div class="log" id="matchLog">گزارش مسابقه اینجا نمایش داده می‌شود.</div></div><div class="notice">این نسخه شامل موتور نمایشی مسابقه است؛ نتایج و رویدادها شبیه‌سازی می‌شوند و هنوز مسابقه آنلاین چندنفره نیستند.</div></div></section>
 <section class="tab" id="fixtures"><div class="panel"><h3>برنامه مسابقات</h3><table class="table"><thead><tr><th>هفته</th><th>مسابقه</th><th>نتیجه</th><th>وضعیت</th></tr></thead><tbody id="fixtureRows"></tbody></table></div><div class="panel"><h3>جدول لیگ</h3><table class="table"><thead><tr><th>رتبه</th><th>تیم</th><th>بازی</th><th>امتیاز</th></tr></thead><tbody><tr><td>۱</td><td>آذرخش</td><td>۰</td><td>۰</td></tr><tr><td>۲</td><td id="leagueClub">باشگاه شما</td><td>۰</td><td>۰</td></tr><tr><td>۳</td><td>ستارگان</td><td>۰</td><td>۰</td></tr></tbody></table></div></section>
 <section class="tab" id="transfer"><div class="panel"><h3>بازار نقل‌وانتقالات</h3><p class="muted">بازیکن آزاد جذب کن؛ هزینه از موجودی سکه کم می‌شود.</p><div id="market"></div><div class="notice">قابلیت مذاکره، رضایت‌نامه الماسی و فروش فوری سکه‌ای در نسخه‌های بعدی تکمیل می‌شود.</div></div></section>
-<section class="tab" id="club"><div class="panel"><h3>ساخت و مدیریت باشگاه</h3><label>نام باشگاه</label><input class="field" id="clubName" placeholder="مثلاً ستارگان کرمانشاه"><label>نام کوتاه</label><input class="field" id="clubShort" maxlength="4" placeholder="مثلاً SK"><label>نام ورزشگاه</label><input class="field" id="stadium" placeholder="ورزشگاه اختصاصی"><label>رنگ اصلی باشگاه</label><select class="field" id="clubColor"><option value="#a6f36b">سبز لیمویی</option><option value="#65b7ff">آبی</option><option value="#ff7777">قرمز</option><option value="#ffc96b">طلایی</option></select><button class="primary" onclick="saveClub()">ذخیره مشخصات باشگاه</button></div><div class="panel"><h3>ورزشگاه</h3><div class="row"><span>سطح ورزشگاه</span><b>۱ از ۹</b></div><div class="row"><span>ظرفیت</span><b>۵٬۰۰۰ نفر</b></div><div class="row"><span>درآمد پایه بلیت</span><b>قابل ارتقا</b></div><button class="ghost" onclick="upgradeStadium()">ارتقای آزمایشی ورزشگاه — ۵٬۰۰۰ سکه</button></div></section>
-<section class="tab" id="account"><div class="panel"><h3>ذخیره و تنظیمات</h3><p class="muted">پیشرفت فعلی روی همین دستگاه ذخیره می‌شود.</p><div class="actions"><button class="primary" onclick="save()">ذخیره بازی</button><button class="ghost" onclick="exportSave()">خروجی فایل ذخیره</button><button class="ghost" onclick="resetGame()">شروع بازی جدید</button></div><div class="notice">برای ورود با حساب کاربری، همگام‌سازی ابری و ذخیره بین دستگاه‌ها، در نسخه بعدی باید سرور و پایگاه داده متصل شود.</div></div></section>
+<section class="tab" id="club"><div class="panel"><h3>مدیریت باشگاه</h3><label>نام باشگاه</label><input class="field" id="clubName" placeholder="مثلاً ستارگان کرمانشاه"><label>نام کوتاه</label><input class="field" id="clubShort" maxlength="4" placeholder="مثلاً SK"><label>نام ورزشگاه</label><input class="field" id="stadium" placeholder="ورزشگاه اختصاصی"><label>رنگ اصلی باشگاه</label><select class="field" id="clubColor"><option value="#a6f36b">سبز لیمویی</option><option value="#65b7ff">آبی</option><option value="#ff7777">قرمز</option><option value="#ffc96b">طلایی</option></select><button class="primary" onclick="saveClub()">ذخیره مشخصات باشگاه</button></div><div class="panel"><h3>ورزشگاه</h3><div class="row"><span>سطح ورزشگاه</span><b>۱ از ۹</b></div><div class="row"><span>ظرفیت</span><b>۵٬۰۰۰ نفر</b></div><div class="row"><span>درآمد پایه بلیت</span><b>قابل ارتقا</b></div><button class="ghost" onclick="upgradeStadium()">ارتقای آزمایشی ورزشگاه — ۵٬۰۰۰ سکه</button></div></section>
+<section class="tab" id="account"><div class="panel"><h3>تنظیمات</h3><p class="muted">تنظیمات حساب و ذخیره پیشرفت بازی.</p><div class="actions"><button class="primary" onclick="save()">ذخیره بازی</button><button class="ghost" onclick="exportSave()">خروجی فایل ذخیره</button><button class="ghost" onclick="resetGame()">شروع بازی جدید</button></div><div class="notice">برای ورود با حساب کاربری، همگام‌سازی ابری و ذخیره بین دستگاه‌ها، در نسخه بعدی باید سرور و پایگاه داده متصل شود.</div></div></section>
 </main></div></div><div class="toast" id="toast"></div>
 <script>
 const initialPlayers=[["دروازه‌بان","GK",74],["مدافع راست","RB",68],["مدافع میانی","CB",72],["مدافع میانی","CB",70],["مدافع چپ","LB",67],["هافبک دفاعی","DM",71],["هافبک میانی","CM",73],["هافبک هجومی","AM",75],["وینگر راست","RW",76],["مهاجم","ST",78],["وینگر چپ","LW",74]];
