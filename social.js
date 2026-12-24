@@ -35,29 +35,23 @@
   if(title.length<2||title.length>60)return status("نام گروه یا کانال باید ۲ تا ۶۰ نویسه باشد.");
   const btn=$("socialCreate");btn.disabled=true;
   try{
-   const {data:r,error}=await sb.from("social_rooms").insert({room_type:kind,title,owner_id:user.id,visibility:"public"}).select().single();
+   const {data:roomId,error}=await sb.rpc("create_social_room",{p_room_type:kind,p_title:title});
    if(error)throw error;
-   const {error:memberError}=await sb.from("social_room_members").insert({room_id:r.id,user_id:user.id,member_role:"owner"});
-   if(memberError)throw memberError;
+   const r={id:roomId};
    $("socialTitle").value="";status("ساخته شد؛ دیگر کاربران می‌توانند عضو شوند.");await loadRooms();await openRoom(r.id);
   }catch(e){status("ساخت انجام نشد: "+e.message);}finally{btn.disabled=false;}
  }
  async function createDm(){
   const username=$("dmUsername").value.trim().toLowerCase();
   if(!/^[a-z0-9_]{3,20}$/.test(username))return status("نام کاربری معتبر وارد کن.");
-  if(username===String(user.user_metadata?.username||"").toLowerCase())return status("نمی‌توانی به خودت پیام بدهی.");
   const btn=$("socialDm");btn.disabled=true;
   try{
-   const {data:target,error:findError}=await sb.from("profiles").select("id,username,display_name").eq("username",username).maybeSingle();
-   if(findError)throw findError;if(!target)return status("این نام کاربری پیدا نشد.");if(target.id===user.id)return status("نمی‌توانی به خودت پیام بدهی.");
-   const title=(target.display_name||target.username)+" · @"+target.username;
-   const {data:r,error}=await sb.from("social_rooms").insert({room_type:"dm",title,owner_id:user.id,visibility:"private"}).select().single();
+   const {data:roomId,error}=await sb.rpc("create_social_dm",{p_username:username});
    if(error)throw error;
-   const {error:membersError}=await sb.from("social_room_members").insert([{room_id:r.id,user_id:user.id,member_role:"owner"},{room_id:r.id,user_id:target.id,member_role:"member"}]);
-   if(membersError)throw membersError;
-   $("dmUsername").value="";status("گفت‌وگوی خصوصی ایجاد شد.");await loadRooms();await openRoom(r.id);
+   $("dmUsername").value="";status("گفت‌وگوی خصوصی آماده است.");await loadRooms();await openRoom(roomId);
   }catch(e){status("شروع پیام خصوصی ناموفق بود: "+e.message);}finally{btn.disabled=false;}
  }
+
  async function openRoom(id){
   const room=rooms.find(x=>x.id===id);if(!room)return;
   const {data:membership,error:me}=await sb.from("social_room_members").select("room_id").eq("room_id",id).eq("user_id",user.id).maybeSingle();
