@@ -1,2 +1,5 @@
 # clubynoo
-CLUBYNO Football Manager Visibility Pub
+
+CLUBYNO Football Manager
+
+A football club management game project. This repository is the home of the CLUBYNOO source code and project documentation.
