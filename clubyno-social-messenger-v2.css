@@ -368,3 +368,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .chat-tool,.chat-send{width:39px!important;height:39px!important;flex-basis:39px!important;border-radius:12px!important}
  .status{display:none!important}
 }
+
+/* Presence and read receipt details */
+.chat-presence{display:inline-flex;align-items:center;gap:7px;min-height:17px}
+.chat-presence i{width:7px;height:7px;border-radius:50%;background:#a9b8c8;display:inline-block}
+.chat-presence i.online-dot{background:#20bd78;box-shadow:0 0 0 3px #20bd7822}
+.chat-presence i.typing-dot{background:#347fe4;animation:clubyno-pulse .9s infinite alternate}
+@keyframes clubyno-pulse{to{opacity:.35;transform:scale(.75)}}
+.social-message>small{color:#8a9bb0}
+.social-message.mine>small{color:#3976b5}
