@@ -9,6 +9,7 @@
   const pitch = () => document.getElementById("livePitch");
   const log = () => document.getElementById("matchLog");
   const fa = n => Number(n).toLocaleString("fa-IR");
+  const esc = value => String(value??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[c]));
   const rand = (a,b) => a + Math.random()*(b-a);
   const formations = {
     home:[[50,91],[14,75],[37,78],[63,78],[86,75],[30,57],[50,60],[70,57],[18,31],[50,24],[82,31]],
@@ -64,8 +65,8 @@
   }
   function eventFor(side){
     const isHome=side==="home";
-    const teamName=isHome?(state.club||"باشگاه شما"):"آذرخش";
-    const other=isHome?"آذرخش":(state.club||"باشگاه شما");
+    const teamName=isHome?esc(state.club||"باشگاه شما"):"آذرخش";
+    const other=isHome?"آذرخش":esc(state.club||"باشگاه شما");
     const s=stats;
     const roll=Math.random();
     if(roll<.20){
