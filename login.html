@@ -20,6 +20,11 @@ button.alt{background:#203a30;color:#eef8ef;border:1px solid #47705a}
 <div id="displayWrap" hidden><label for="display">نام نمایشی</label><input id="display" maxlength="40" autocomplete="nickname"></div>
 <label for="username">نام کاربری</label>
 <input id="username" name="username" type="text" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="نام کاربری" style="display:block!important">
+<div id="phoneWrap" hidden>
+<label for="ownerPhone">شماره موبایل مالک حساب</label>
+<p style="font-size:12px;color:#d4ff8a;line-height:1.9">این شماره فقط برای بازیابی حساب است؛ کد تأیید ارسال نمی‌شود و پس از ثبت قابل تغییر نیست. شماره صحیح خودت را وارد کن.</p>
+<input id="ownerPhone" name="ownerPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="مثلاً 09123456789">
+</div>
 <label for="password">رمز عبور</label>
 <input id="password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="حداقل ۸ نویسه">
 <button id="submit" type="button">ورود به بازی</button>
@@ -35,16 +40,16 @@ let sb=null;
 function getClient(){if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کن.");if(!sb)sb=window.supabase.createClient(SUPABASE_URL,KEY);return sb;}
 let mode="login";
 const $=id=>document.getElementById(id);
-function paint(){ $("heading").textContent=mode==="login"?"ورود به بازی":"ساخت حساب CLUBYNO";$("displayWrap").hidden=mode==="login";$("submit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";$("toggle").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";$("status").textContent="";}
+function paint(){ $("heading").textContent=mode==="login"?"ورود به بازی":"ساخت حساب CLUBYNO";$("displayWrap").hidden=mode==="login";$("phoneWrap").hidden=mode==="login";$("submit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";$("toggle").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";$("status").textContent="";}
 $("toggle").onclick=()=>{mode=mode==="login"?"signup":"login";paint();};
 $("submit").onclick=async()=>{
- const username=$("username").value.trim().toLowerCase(),password=$("password").value,display_name=$("display").value.trim();
+ const username=$("username").value.trim().toLowerCase(),password=$("password").value,display_name=$("display").value.trim(),owner_phone=$("ownerPhone").value.replace(/[\\s-]/g,"");
  if(!/^[a-z0-9_]{3,20}$/.test(username)){ $("status").textContent="نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.";return;}
  if(password.length<8||password.length>72){$("status").textContent="رمز عبور باید حداقل ۸ نویسه باشد.";return;}
- if(mode==="signup"&&!display_name){$("status").textContent="نام نمایشی را وارد کن.";return;}
+ if(mode==="signup"&&!display_name){$("status").textContent="نام نمایشی را وارد کن.";return;}\n if(mode==="signup"&&!/^09[0-9]{9}$/.test(owner_phone)){ $("status").textContent="شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.";return;}
  $("submit").disabled=true;$("status").textContent="در حال اتصال امن...";
  try{
-  const res=await fetch(SUPABASE_URL+"/functions/v1/clubyno-player-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:mode==="signup"?"register":"login",username,password,display_name})});
+  const res=await fetch(SUPABASE_URL+"/functions/v1/clubyno-player-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:mode==="signup"?"register":"login",username,password,display_name,owner_phone})});
   const raw=await res.text();let data;try{data=JSON.parse(raw);}catch{throw new Error("پاسخ سرور معتبر نیست؛ آدرس سرویس احراز هویت را بررسی می‌کنیم.");}if(!res.ok)throw new Error(data.error||"ورود ناموفق بود.");
   const {error}=await getClient().auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(error)throw error;
   $("status").textContent="ورود موفق؛ در حال انتقال به بازی...";
