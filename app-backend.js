@@ -22,9 +22,22 @@
     message("authMessage","");
   }
   async function loadClub(){
-    const {data:club,error}=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier").eq("owner_id",currentUser.id).maybeSingle();
+    let {data:club,error}=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier").eq("owner_id",currentUser.id).maybeSingle();
     if(error)throw error;
-    if(!club){showGate("club");return;}
+    if(!club){
+      const {data:profile,error:profileError}=await sb.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
+      if(profileError)throw profileError;
+      const clubName=String(profile?.display_name||"").trim();
+      if(clubName.length<3||clubName.length>32||!/^[آ-ی۰-۹‌ ]+$/.test(clubName)){
+        throw new Error("برای این حساب نام نمایشی فارسی معتبر ثبت نشده است؛ با پشتیبانی تماس بگیر تا نام باشگاه تنظیم شود.");
+      }
+      const {data:createdClubId,error:createError}=await sb.rpc("create_club_with_squad",{p_name:clubName,p_city:null,p_stadium:"ورزشگاه اختصاصی"});
+      if(createError)throw new Error("ساخت خودکار باشگاه ناموفق بود: "+createError.message);
+      if(!createdClubId)throw new Error("شناسه باشگاه از سرور دریافت نشد.");
+      const reloaded=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier").eq("id",createdClubId).single();
+      if(reloaded.error)throw reloaded.error;
+      club=reloaded.data;
+    }
     currentClub=club;
     const {data:players,error:pe}=await sb.from("players").select("id,first_name,last_name,position,overall,speed,shooting,passing,dribbling,defending,physical,stamina,morale,fatigue,age").eq("club_id",club.id).order("overall",{ascending:false});
     if(pe)throw pe;
@@ -43,7 +56,7 @@
     showGate("auth");updateAuthMode();
     const {data:{session},error}=await sb.auth.getSession();
     if(error){message("authMessage","خطا در بررسی نشست: "+error.message,true);return;}
-    if(!session)return;
+    if(!session){location.replace("./login.html");return;}
     currentUser=session.user;
     try{await loadClub();}catch(e){message("authMessage","خطا در دریافت باشگاه: "+e.message,true);}
   }
