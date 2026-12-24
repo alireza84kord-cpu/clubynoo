@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="./clubyno-layout.css?v=1">
 <link rel="stylesheet" href="./clubyno-premium-2026.css?v=1">
 <link rel="stylesheet" href="./clubyno-organized.css?v=1">
-<link rel="stylesheet" href="./clubyno-social-messenger-v2.css?v=1">
+<link rel="stylesheet" href="./clubyno-social-messenger-v2.css?v=2">
 </head>
 <body>
 <section id="accessGate">
@@ -87,5 +87,5 @@
  setMode();restore();
 })();
 </script>
-<script src="./social.js?v=clubyno-messenger-8"></script><script src="./premium.js?v=3"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.focus();const btn=document.getElementById("cxSearchBtn");if(btn)btn.click();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
+<script src="./social.js?v=clubyno-messenger-9"></script><script src="./premium.js?v=3"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.focus();const btn=document.getElementById("cxSearchBtn");if(btn)btn.click();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
