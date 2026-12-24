@@ -22,7 +22,7 @@
     message("authMessage","");
   }
   async function loadClub(){
-    let {data:club,error}=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier").eq("owner_id",currentUser.id).maybeSingle();
+    let {data:club,error}=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier,profile_image_url").eq("owner_id",currentUser.id).maybeSingle();
     if(error)throw error;
     if(!club){
       const {data:profile,error:profileError}=await sb.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
@@ -42,7 +42,7 @@
     const {data:players,error:pe}=await sb.from("players").select("id,first_name,last_name,position,overall,speed,shooting,passing,dribbling,defending,physical,stamina,morale,fatigue,age").eq("club_id",club.id).order("overall",{ascending:false});
     if(pe)throw pe;
     state.club=club.name;state.short=club.name.slice(0,3).toUpperCase();
-    state.stadium=club.stadium_name||"ورزشگاه اختصاصی";
+    state.stadium=club.stadium_name||"ورزشگاه اختصاصی";state.clubProfileImage=club.profile_image_url||"";
     state.coins=Number(club.coins??25000);state.fans=Number(club.fans??1000);
     if(players?.length){
       state.players=players.map(p=>({id:p.id,name:[p.first_name,p.last_name].filter(Boolean).join(" "),pos:p.position,role:p.position,rating:Math.round(Number(p.overall)/10),overall:Number(p.overall),age:p.age,attributes:{speed:p.speed,shooting:p.shooting,passing:p.passing,dribbling:p.dribbling,defending:p.defending,physical:p.physical},stamina:p.stamina,morale:p.morale,fatigue:p.fatigue}));
@@ -107,6 +107,31 @@
     const {error}=await sb.from("clubs").update(patch).eq("id",currentClub.id);
     if(error)message("authMessage","ذخیره آنلاین نام باشگاه ناموفق بود: "+error.message,true);
     else currentClub={...currentClub,...patch};
+  };
+  window.uploadClubProfile=async function(){
+    const file=$("clubProfileFile")?.files?.[0];
+    if(!file)return message("clubProfileStatus","ابتدا یک تصویر انتخاب کن.",true);
+    if(!["image/png","image/jpeg","image/webp"].includes(file.type))return message("clubProfileStatus","فقط تصویر PNG، JPG یا WEBP مجاز است.",true);
+    if(file.size>5*1024*1024)return message("clubProfileStatus","حجم تصویر باید کمتر از ۵ مگابایت باشد.",true);
+    if(!currentUser||!currentClub)return message("clubProfileStatus","ابتدا وارد حساب باشگاه شو.",true);
+    const button=document.querySelector("#clubProfileFile + button");if(button)button.disabled=true;
+    message("clubProfileStatus","در حال بارگذاری تصویر...");
+    try{
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const path=currentUser.id+"/club-profile-"+Date.now()+"."+ext;
+      const {error:uploadError}=await sb.storage.from("club-profiles").upload(path,file,{upsert:true,contentType:file.type,cacheControl:"3600"});
+      if(uploadError)throw uploadError;
+      const {data}=sb.storage.from("club-profiles").getPublicUrl(path);
+      const url=data.publicUrl;
+      const {error:updateError}=await sb.from("clubs").update({profile_image_url:url}).eq("id",currentClub.id).eq("owner_id",currentUser.id);
+      if(updateError)throw updateError;
+      currentClub={...currentClub,profile_image_url:url};state.clubProfileImage=url;
+      localStorage.setItem("clubyno-save",JSON.stringify(state));
+      const preview=$("clubProfilePreview");if(preview)preview.src=url;
+      const avatar=document.querySelector(".avatar");if(avatar)avatar.innerHTML="<img src='"+url+"' alt='نشان باشگاه'>";
+      message("clubProfileStatus","تصویر پروفایل باشگاه با موفقیت ذخیره شد.");
+    }catch(e){message("clubProfileStatus","بارگذاری ناموفق بود: "+(e.message||"خطای سرور"),true);}
+    finally{if(button)button.disabled=false;}
   };
   window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;}};
   bootstrap();
