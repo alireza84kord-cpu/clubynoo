@@ -17,7 +17,8 @@
 </main></div></div></div>
 <script>
 const URL="https://kszujtwamxcgxsgcghjp.supabase.co",KEY="sb_publishable_b1KrToW1oehkz5FQjcHQhQ_vBUJq1Xl",FN=URL+"/functions/v1/clubyno-auth";
-let session=null;\nwindow.addEventListener("error",e=>{const el=document.getElementById("loginError");if(el){el.textContent="خطای اجرای صفحه: "+(e.message||"نامشخص");el.classList.remove("hidden")}});
+let session=null;
+window.addEventListener("error",e=>{const el=document.getElementById("loginError");if(el){el.textContent="خطای اجرای صفحه: "+(e.message||"نامشخص");el.classList.remove("hidden")}});
 async function api(body,token){const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.error||"خطای ارتباط با سرور");return j}
 function error(t){const e=document.getElementById("loginError");e.textContent=t;e.classList.remove("hidden")}
 async function login(){const b=document.getElementById("loginBtn");b.disabled=true;document.getElementById("loginError").classList.add("hidden");try{const x=await api({action:"login",username:document.getElementById("username").value,password:document.getElementById("password").value});session=x.session;await refresh();document.getElementById("loginBox").classList.add("hidden");document.getElementById("app").classList.remove("hidden")}catch(e){error(e.message)}finally{b.disabled=false}}
@@ -25,7 +26,8 @@ async function refresh(){if(!session?.access_token)return;const d=await api({act
 async function loadList(kind){const q=document.getElementById(kind+'Q')?.value||'';const host=document.getElementById(kind+'List');host.textContent='در حال دریافت...';try{const d=await api({action:'admin_list',kind,q},session.access_token),items=d.items||[];if(!items.length){host.textContent='موردی پیدا نشد.';return}let cols=[],rows=[];if(kind==='players'){cols=['نام','پست','قدرت','سن','دستمزد'];rows=items.map(p=>[p.first_name+' '+p.last_name,p.position,p.overall,p.age,p.weekly_wage])}else if(kind==='clubs'){cols=['باشگاه','شهر','هوادار','سکه','الماس','رده'];rows=items.map(p=>[p.name,p.city,p.fans,p.coins,p.gems,p.league_tier])}else{cols=['نام کاربری','نام نمایشی','نقش','وضعیت','سطح','XP'];rows=items.map(p=>[p.username,p.display_name,p.role,p.status,p.manager_level,p.xp])}host.innerHTML='<table><thead><tr>'+cols.map(x=>'<th>'+safe(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+safe(x??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}catch(e){host.textContent=e.message}}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function logout(){session=null;document.getElementById("app").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden")}
-document.getElementById("loginBtn").addEventListener("click",()=>login().catch(e=>error("خطا: "+e.message)));\ndocument.getElementById("usersLoad").onclick=()=>loadList("users");document.getElementById("clubsLoad").onclick=()=>loadList("clubs");document.getElementById("playersLoad").onclick=()=>loadList("players");
+document.getElementById("loginBtn").addEventListener("click",()=>login().catch(e=>error("خطا: "+e.message)));
+document.getElementById("usersLoad").onclick=()=>loadList("users");document.getElementById("clubsLoad").onclick=()=>loadList("clubs");document.getElementById("playersLoad").onclick=()=>loadList("players");
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id===b.dataset.tab));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b))});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!document.getElementById("loginBox").classList.contains("hidden"))login()});
 </script></body></html>
