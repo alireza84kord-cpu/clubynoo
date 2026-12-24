@@ -16,7 +16,7 @@
     $("authTitle").textContent=mode==="login"?"ورود به CLUBYNO":"ساخت حساب CLUBYNO";
     $("authSubmit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";
     $("displayNameWrap").style.display=mode==="login"?"none":"block";
-    $("usernameWrap").style.display="block";
+    $("usernameLabel").style.display="block";\n    $("authUsername").style.display="block";
     $("switchAuth").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";
     message("authMessage","");
   }
