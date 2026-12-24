@@ -75,6 +75,7 @@
   $("createClubSubmit").addEventListener("click",async()=>{
     const name=$("newClubName").value.trim(),city=$("newClubCity").value.trim(),stadium=$("newClubStadium").value.trim();
     if(name.length<3||name.length>32){message("clubMessage","نام باشگاه باید بین ۳ تا ۳۲ نویسه باشد.",true);return;}
+    if(!/^[آ-ی۰-۹‌ ]+$/.test(name)){message("clubMessage","نام تیم فقط باید فارسی باشد؛ حروف لاتین و نشانه‌ها مجاز نیستند.",true);return;}
     const b=$("createClubSubmit");b.disabled=true;message("clubMessage","در حال ساخت باشگاه و تولید ۲۶ بازیکن...");
     try{
       const {data,error}=await sb.rpc("create_club_with_squad",{p_name:name,p_city:city||null,p_stadium:stadium||"ورزشگاه اختصاصی"});
