@@ -110,3 +110,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .composer textarea{font-size:13px!important}
  #socialSend{min-width:54px!important;padding:9px!important}
 }
+
+.cx-reaction-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.cx-reaction-row button{padding:4px 8px;border-radius:999px;border:1px solid #e5ebf3;background:#f7f9fc;color:#52647c;font-size:11px}
+.cx-reaction-row button.selected{border-color:#9cc8f4;background:#e8f3ff;color:#1768bb}
+.cx-message-tools{opacity:1!important}
+.social-message:not(:hover) .cx-message-tools{opacity:.55!important}
+.social-message .cx-message-tools button{cursor:pointer}
+#socialRooms .social-room small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.6}
