@@ -11,9 +11,42 @@
 .live-player{position:absolute;z-index:2;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:bold;color:#071613;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 5px #07161388;transition:left .85s ease,top .85s ease}
 .home-player{background:#d4ff8a}.away-player{background:#ffcf70}
 .live-ball{position:absolute;z-index:4;left:50%;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #14251b;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #ffffff33;transition:left .55s ease,top .55s ease}
+
+#accessGate{position:fixed;inset:0;z-index:100;background:#04100feF;display:grid;place-items:center;padding:18px}
+.gate-card{width:min(100%,460px);background:linear-gradient(145deg,#17352a,#0c1d18);border:1px solid #47705a;border-radius:20px;padding:24px;box-shadow:0 20px 70px #0009}
+.gate-card h2{margin:0 0 8px;color:#d4ff8a}.gate-card p{color:#b4cbbd;font-size:12px;line-height:2}
+.gate-card label{display:block;color:#b4cbbd;font-size:12px;margin-top:8px}
+.gate-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #315545;background:#071713;color:#fff;margin-top:6px;box-sizing:border-box}
+.gate-card button{width:100%;padding:13px;border-radius:10px;margin-top:12px;font-weight:bold}
+.gate-card .gate-main{background:#a6f36b;color:#102218}.gate-card .gate-switch{background:#203a30;color:#eaf6ed;border:1px solid #315545}
+.gate-message{min-height:24px;font-size:12px;line-height:1.9;margin-top:10px;color:#cce6d0}
+@media(max-width:520px){.gate-card{padding:18px}}
 </style></head>
-<body><div class="app">
-<header class="top"><div class="brand"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>مدیریت باشگاه فوتبال</small></div></div><div class="profile"><span id="season">فصل ۱۴۰۵–۱۴۰۶</span><div class="avatar">م</div><span>مدیر باشگاه</span></div></header>
+<body><div id="accessGate">
+  <section class="gate-card" id="authPanel">
+    <div style="font-weight:900;letter-spacing:2px;color:#a6f36b">CLUBYNO</div>
+    <h2 id="authTitle">ورود به CLUBYNO</h2>
+    <p>برای ساخت باشگاه، مدیریت بازیکنان و ذخیره آنلاین، وارد حساب شو یا ثبت‌نام کن.</p>
+    <div id="displayNameWrap" style="display:none"><label>نام نمایشی</label><input id="displayName" maxlength="40" placeholder="نامی که دیگران می‌بینند"></div>
+    <div id="usernameWrap" style="display:none"><label>نام کاربری</label><input id="authUsername" maxlength="20" placeholder="فقط حروف انگلیسی، عدد و زیرخط"></div>
+    <label>ایمیل</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+    <label>رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="حداقل ۸ نویسه">
+    <button class="gate-main" id="authSubmit">ورود به بازی</button>
+    <button class="gate-switch" id="switchAuth">حساب نداری؟ ثبت‌نام کن</button>
+    <div class="gate-message" id="authMessage"></div>
+  </section>
+  <section class="gate-card" id="clubCreatePanel" style="display:none">
+    <div style="font-weight:900;letter-spacing:2px;color:#a6f36b">CLUBYNO</div>
+    <h2>ساخت باشگاه جدید</h2>
+    <p>برای هر حساب یک باشگاه ساخته می‌شود. پس از ساخت، ۲۶ بازیکن اولیه به‌صورت خودکار تولید می‌شوند.</p>
+    <label>نام باشگاه</label><input id="newClubName" maxlength="32" placeholder="مثلاً ستارگان کرمانشاه">
+    <label>شهر</label><input id="newClubCity" maxlength="40" placeholder="کرمانشاه">
+    <label>نام ورزشگاه</label><input id="newClubStadium" maxlength="50" placeholder="ورزشگاه اختصاصی">
+    <button class="gate-main" id="createClubSubmit">ساخت باشگاه و ورود به بازی</button>
+    <div class="gate-message" id="clubMessage"></div>
+  </section>
+</div><div class="app">
+<header class="top"><div class="brand"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>مدیریت باشگاه فوتبال</small></div></div><div class="profile"><span id="season">فصل ۱۴۰۵–۱۴۰۶</span><div class="avatar">م</div><span id="clubIdentity">مدیر باشگاه</span><button class="ghost" id="logoutBtn" style="padding:7px 10px">خروج</button></div></header>
 <div class="layout"><nav class="side">
 <div class="group">باشگاه</div><button class="active" data-tab="home">⌂　داشبورد</button><button data-tab="squad">♟　ترکیب و بازیکنان</button><button data-tab="tactics">⚽　تاکتیک تیم</button><button data-tab="match">▣　مسابقه زنده</button><div class="group">رقابت‌ها</div><button data-tab="fixtures">▤　مسابقات و جدول</button><button data-tab="transfer">⇄　نقل‌وانتقالات</button><div class="group">مدیریت</div><button data-tab="club">♜　باشگاه و ورزشگاه</button><button data-tab="account">⚙　ذخیره و تنظیمات</button></nav>
 <main class="content">
@@ -58,4 +91,4 @@ function exportSave(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"ap
 function resetGame(){if(confirm("تمام پیشرفت ذخیره‌شده پاک شود؟")){localStorage.removeItem("clubyno-save");location.reload()}}
 try{let s=JSON.parse(localStorage.getItem("clubyno-save"));if(s)state={...state,...s}}catch(e){}
 render();document.getElementById("clock").textContent="00:00";
-</script><script src="./match-engine.js"></script></body></html>
+</script><script src="./match-engine.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./app-backend.js"></script></body></html>
