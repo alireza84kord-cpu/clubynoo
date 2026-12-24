@@ -44,7 +44,7 @@
   const homePower=lineup.length?lineup.reduce((n,p)=>n+p.rating,0)/lineup.length:65;
   try{
    const id=await backend.recordMatchResult({homeScore,awayScore,homePower,awayPower:65,homeLineup:lineup,awayLineup,events:eventHistory.slice(-150),stats:{...stats,penalties,knockout:!!$("knockoutMode")?.checked}});
-   if(status)status.textContent="✓ نتیجه و گزارش مسابقه در سرور ذخیره شد · کد مسابقه: "+String(id).slice(0,8);
+   if(status)status.textContent="✓ نتیجه و گزارش مسابقه در سرور ذخیره شد · کد مسابقه: "+String(id).slice(0,8);if(backend.loadMatchHistory)await backend.loadMatchHistory();
   }catch(e){resultSaved=false;if(status)status.textContent="ذخیره نتیجه در سرور ناموفق بود: "+(e.message||e);}
 }
 function endMatch(extra=""){finished=true;running=false;clearInterval(timer);timer=null;phase="finished";clock();say("<strong>سوت پایان! نتیجه "+fa(homeScore)+" - "+fa(awayScore)+" "+extra+"</strong>");say("آمار: شوت "+fa(stats.homeShots)+"-"+fa(stats.awayShots)+" | پاس "+fa(stats.homePasses)+"-"+fa(stats.awayPasses)+" | کرنر "+fa(stats.homeCorners)+"-"+fa(stats.awayCorners));state.played=true;state.lastMatch={home:state.club||"باشگاه شما",away:"آذرخش",homeScore,awayScore,penalties,stats,playedAt:new Date().toISOString()};if(typeof save==="function")save();if($("startMatch"))$("startMatch").textContent="✓ مسابقه پایان یافت";persistResult();}
