@@ -22,7 +22,7 @@
     message("authMessage","");
   }
   async function loadClub(){
-    let {data:club,error}=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier,profile_image_url").eq("owner_id",currentUser.id).maybeSingle();
+    let {data:club,error}=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,gems,home_color,away_color,league_tier,profile_image_url").eq("owner_id",currentUser.id).maybeSingle();
     if(error)throw error;
     if(!club){
       const {data:profile,error:profileError}=await sb.from("profiles").select("display_name").eq("id",currentUser.id).maybeSingle();
@@ -34,18 +34,18 @@
       const {data:createdClubId,error:createError}=await sb.rpc("create_club_with_squad",{p_name:clubName,p_city:null,p_stadium:"ورزشگاه اختصاصی"});
       if(createError)throw new Error("ساخت خودکار باشگاه ناموفق بود: "+createError.message);
       if(!createdClubId)throw new Error("شناسه باشگاه از سرور دریافت نشد.");
-      const reloaded=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,home_color,away_color,league_tier").eq("id",createdClubId).single();
+      const reloaded=await sb.from("clubs").select("id,owner_id,name,city,stadium_name,fans,coins,gems,home_color,away_color,league_tier").eq("id",createdClubId).single();
       if(reloaded.error)throw reloaded.error;
       club=reloaded.data;
     }
     currentClub=club;
-    const {data:players,error:pe}=await sb.from("players").select("id,first_name,last_name,position,shirt_number,overall,speed,shooting,passing,dribbling,defending,physical,stamina,morale,fatigue,age").eq("club_id",club.id).order("shirt_number",{ascending:true});
+    const {data:players,error:pe}=await sb.from("players").select("id,first_name,last_name,position,shirt_number,overall,speed,shooting,passing,dribbling,defending,physical,stamina,morale,fatigue,age,weekly_wage,market_value,contract_until").eq("club_id",club.id).order("shirt_number",{ascending:true});
     if(pe)throw pe;
     state.club=club.name;state.short=club.name.slice(0,3).toUpperCase();
     state.stadium=club.stadium_name||"ورزشگاه اختصاصی";state.clubProfileImage=club.profile_image_url||"";
     state.coins=Number(club.coins??50000);state.gems=Number(club.gems??100);state.fans=Number(club.fans??1000);
     if(players?.length){
-      state.players=players.map(p=>({id:p.id,name:[p.first_name,p.last_name].filter(Boolean).join(" "),pos:p.position,number:p.shirt_number||undefined,role:p.position,rating:Math.round(Number(p.overall)/10),overall:Number(p.overall),age:p.age,attributes:{speed:p.speed,shooting:p.shooting,passing:p.passing,dribbling:p.dribbling,defending:p.defending,physical:p.physical},stamina:p.stamina,morale:p.morale,fatigue:p.fatigue}));
+      state.players=players.map(p=>({id:p.id,name:[p.first_name,p.last_name].filter(Boolean).join(" "),pos:p.position,number:p.shirt_number||undefined,role:p.position,rating:Math.round(Number(p.overall)/10),overall:Number(p.overall),age:p.age,weekly_wage:p.weekly_wage,market_value:p.market_value,contract_until:p.contract_until,attributes:{speed:p.speed,shooting:p.shooting,passing:p.passing,dribbling:p.dribbling,defending:p.defending,physical:p.physical},stamina:p.stamina,morale:p.morale,fatigue:p.fatigue}));
     }
     try{localStorage.setItem("clubyno-save",JSON.stringify(state));}catch(_){}
     $("accessGate").style.display="none";
