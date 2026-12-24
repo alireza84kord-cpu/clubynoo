@@ -22,7 +22,7 @@ button.alt{background:#203a30;color:#eef8ef;border:1px solid #47705a}
 <input id="username" name="username" type="text" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="نام کاربری" style="display:block!important">
 <label for="password">رمز عبور</label>
 <input id="password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="حداقل ۸ نویسه">
-<button id="submit" type="submit">ورود به بازی</button>
+<button id="submit" type="button">ورود به بازی</button>
 </form>
 <button class="alt" id="toggle" type="button">حساب نداری؟ ثبت‌نام کن</button>
 <div id="status" role="status" aria-live="polite"></div>
@@ -31,7 +31,8 @@ button.alt{background:#203a30;color:#eef8ef;border:1px solid #47705a}
 <script>
 const URL="https://kszujtwamxcgxsgcghjp.supabase.co";
 const KEY="sb_publishable_b1KrToW1oehkz5FQjcHQhQ_vBUJq1Xl";
-const sb=window.supabase.createClient(URL,KEY);
+let sb=null;
+function getClient(){if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کن.");if(!sb)sb=window.supabase.createClient(URL,KEY);return sb;}
 let mode="login";
 const $=id=>document.getElementById(id);
 function paint(){ $("heading").textContent=mode==="login"?"ورود به بازی":"ساخت حساب CLUBYNO";$("displayWrap").hidden=mode==="login";$("submit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";$("toggle").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";$("status").textContent="";}
@@ -46,7 +47,7 @@ $("form").onsubmit=async e=>{
  try{
   const res=await fetch(URL+"/functions/v1/clubyno-player-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:mode==="signup"?"register":"login",username,password,display_name})});
   const data=await res.json();if(!res.ok)throw new Error(data.error||"ورود ناموفق بود.");
-  const {error}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(error)throw error;
+  const {error}=await getClient().auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(error)throw error;
   $("status").textContent="ورود موفق؛ در حال انتقال به بازی...";
   location.replace("./index.html?session="+Date.now());
  }catch(err){$("status").textContent=err.message||"خطای ارتباط با سرور.";}
