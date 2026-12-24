@@ -49,10 +49,18 @@
   <aside class="sidebar">
    <div class="sidebar-head">
     <h2>گفتگوها</h2>
-    <div class="create-row"><input id="socialTitle" class="field" placeholder="نام گروه یا کانال"><select id="socialKind" class="field" style="max-width:105px"><option value="group">گروه</option><option value="channel">کانال</option></select><button id="socialCreate" class="primary">ساخت</button></div>
-    <div class="dm-row"><input id="dmUsername" class="field" placeholder="نام کاربری مخاطب"><button id="socialDm" class="ghost">پیام جدید</button></div>
+    <details class="new-chat-menu">
+     <summary><span aria-hidden="true">＋</span> گفت‌وگوی جدید</summary>
+     <div class="new-chat-panel">
+      <div class="new-chat-label">شروع گفت‌وگو با کاربر</div>
+      <div class="dm-row"><input id="dmUsername" class="field" placeholder="نام کاربری مخاطب"><button id="socialDm" class="primary">شروع</button></div>
+      <div class="new-chat-divider"></div>
+      <div class="new-chat-label">ساخت فضای گفتگو</div>
+      <div class="create-row"><input id="socialTitle" class="field" placeholder="نام گروه یا کانال"><select id="socialKind" class="field" aria-label="نوع گفتگو"><option value="group">گروه</option><option value="channel">کانال</option></select><button id="socialCreate" class="ghost">ساخت</button></div>
+     </div>
+    </details>
    </div>
-   <div id="socialRooms" class="room-list"><div class="empty">در حال بارگذاری گفتگوها...</div></div>
+   <div id="socialRooms" class="room-list"><div class="empty">گفتگویی انتخاب نشده؛ از «گفت‌وگوی جدید» شروع کن.</div></div>
   </aside>
   <section class="chat-panel">
    <div class="chat-head"><div><h2 id="socialActiveTitle">به CLUBYNO خوش آمدی</h2><small id="chatPresence" class="chat-presence"><i></i> گفتگوهای کلابینو</small></div><div style="display:flex;gap:6px"><button id="callAudio" class="ghost" title="تماس صوتی" aria-label="تماس صوتی">☎</button><button id="callVideo" class="ghost" title="تماس تصویری" aria-label="تماس تصویری">▣</button><button id="manageMembers" class="ghost">اعضا</button><button id="socialRefresh" class="ghost">تازه‌سازی</button></div></div>
