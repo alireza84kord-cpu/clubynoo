@@ -9,7 +9,7 @@
   const pitch = () => document.getElementById("livePitch");
   const log = () => document.getElementById("matchLog");
   const fa = n => Number(n).toLocaleString("fa-IR");
-  const esc = value => String(value??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\'":"&#39;"}[c]));
+  const esc = value => String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(new RegExp(String.fromCharCode(39),"g"),"&#39;");
   const rand = (a,b) => a + Math.random()*(b-a);
   const formations = {
     home:[[50,91],[14,75],[37,78],[63,78],[86,75],[30,57],[50,60],[70,57],[18,31],[50,24],[82,31]],
