@@ -60,9 +60,9 @@
    <div id="socialRooms" class="room-list"><div class="empty">در حال بارگذاری گفتگوها...</div></div>
   </aside>
   <section class="chat-panel">
-   <div class="chat-head"><div><h2 id="socialActiveTitle">به CLUBYNO خوش آمدی</h2><small>پیام‌های آنلاین</small></div><div style="display:flex;gap:6px"><button id="manageMembers" class="ghost">اعضا</button><button id="socialRefresh" class="ghost">تازه‌سازی</button></div></div>
+   <div class="chat-head"><div><h2 id="socialActiveTitle">به CLUBYNO خوش آمدی</h2><small id="chatPresence" class="chat-presence"><i></i> گفتگوهای کلابینو</small></div><div style="display:flex;gap:6px"><button id="manageMembers" class="ghost">اعضا</button><button id="socialRefresh" class="ghost">تازه‌سازی</button></div></div>
    <div id="socialMessages" class="messages"><div class="empty">برای شروع، یک گفت‌وگو بساز یا با نام کاربری مخاطب پیام بده.</div></div>
-   <div class="composer"><textarea id="socialBody" class="field" placeholder="پیامت را بنویس..." disabled></textarea><label class="ghost" style="display:grid;place-items:center;min-width:46px" title="پیوست">📎<input id="attachFile" type="file" hidden></label><button id="recordVoice" class="ghost" title="ضبط پیام صوتی">🎙</button><button id="socialSend" class="primary" disabled>ارسال</button></div>
+   <div class="composer chat-composer"><textarea id="socialBody" class="field" placeholder="پیامت را بنویس..." disabled rows="1" aria-label="متن پیام"></textarea><label class="chat-tool" title="ارسال عکس، ویدئو یا فایل">＋<input id="attachFile" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.zip" hidden></label><button id="recordVoice" class="chat-tool" title="ضبط پیام صوتی" aria-label="ضبط پیام صوتی">🎙</button><button id="socialSend" class="chat-send" disabled aria-label="ارسال پیام">➤</button></div>
    <div id="socialStatus" class="status">برای شروع یک گفت‌وگو انتخاب کن.</div>
   </section>
  </main>
