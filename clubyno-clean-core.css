@@ -107,3 +107,21 @@
  .cx-explore-grid{gap:5px}
  .cx-admin-shortcut{display:none}
 }
+
+
+/* Telegram-inspired compact new-conversation menu */
+.sidebar-head{position:relative}
+.new-chat-menu{position:relative;margin-top:12px}
+.new-chat-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;user-select:none}
+.new-chat-menu>summary::-webkit-details-marker{display:none}
+.new-chat-menu>summary span{font-size:20px;line-height:1;color:var(--blue)}
+.new-chat-menu[open]>summary{border-color:#b9d6f7;background:#edf5ff;color:#1768c4}
+.new-chat-panel{position:relative;z-index:8;margin-top:8px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 12px 30px #152b451c}
+.new-chat-label{margin:2px 0 8px;color:var(--muted);font-size:11px;font-weight:800}
+.new-chat-panel .dm-row,.new-chat-panel .create-row{display:flex;gap:7px;margin:0}
+.new-chat-panel .field{min-width:0;padding:10px;font-size:12px}
+.new-chat-panel .dm-row input,.new-chat-panel .create-row input{flex:1}
+.new-chat-panel .create-row select{width:88px;flex:0 0 88px}
+.new-chat-panel button{padding:10px 13px;white-space:nowrap;font-size:12px}
+.new-chat-divider{height:1px;margin:13px 0;background:var(--line)}
+@media(max-width:620px){.new-chat-panel{position:absolute;top:100%;right:0;left:0;box-shadow:0 16px 36px #152b452b}.sidebar-head{overflow:visible}.sidebar{overflow:visible}.new-chat-menu{z-index:12}}
