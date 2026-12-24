@@ -43,10 +43,11 @@ const $=id=>document.getElementById(id);
 function paint(){ $("heading").textContent=mode==="login"?"ورود به بازی":"ساخت حساب CLUBYNO";$("displayWrap").hidden=mode==="login";$("phoneWrap").hidden=mode==="login";$("submit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";$("toggle").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";$("status").textContent="";}
 $("toggle").onclick=()=>{mode=mode==="login"?"signup":"login";paint();};
 $("submit").onclick=async()=>{
- const username=$("username").value.trim().toLowerCase(),password=$("password").value,display_name=$("display").value.trim(),owner_phone=$("ownerPhone").value.replace(/[\\s-]/g,"");
+ const username=$("username").value.trim().toLowerCase(),password=$("password").value,display_name=$("display").value.trim(),owner_phone=$("ownerPhone").value.replace(/[\s-]/g,"");
  if(!/^[a-z0-9_]{3,20}$/.test(username)){ $("status").textContent="نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.";return;}
  if(password.length<8||password.length>72){$("status").textContent="رمز عبور باید حداقل ۸ نویسه باشد.";return;}
- if(mode==="signup"&&!display_name){$("status").textContent="نام نمایشی را وارد کن.";return;}\n if(mode==="signup"&&!/^09[0-9]{9}$/.test(owner_phone)){ $("status").textContent="شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.";return;}
+ if(mode==="signup"&&!display_name){$("status").textContent="نام نمایشی را وارد کن.";return;}
+ if(mode==="signup"&&!/^09[0-9]{9}$/.test(owner_phone)){ $("status").textContent="شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.";return;}
  $("submit").disabled=true;$("status").textContent="در حال اتصال امن...";
  try{
   const res=await fetch(SUPABASE_URL+"/functions/v1/clubyno-player-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:mode==="signup"?"register":"login",username,password,display_name,owner_phone})});
