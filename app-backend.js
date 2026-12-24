@@ -116,7 +116,7 @@
     if(!["image/png","image/jpeg","image/webp"].includes(file.type))return message("clubProfileStatus","فقط تصویر PNG، JPG یا WEBP مجاز است.",true);
     if(file.size>5*1024*1024)return message("clubProfileStatus","حجم تصویر باید کمتر از ۵ مگابایت باشد.",true);
     if(!currentUser||!currentClub)return message("clubProfileStatus","ابتدا وارد حساب باشگاه شو.",true);
-    const button=document.querySelector("#clubProfileFile + button");if(button)button.disabled=true;
+    const button=document.querySelector("#clubProfileFile")?.closest(".club-profile-editor")?.querySelector("button");if(button)button.disabled=true;
     message("clubProfileStatus","در حال بارگذاری تصویر...");
     try{
       const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
