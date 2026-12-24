@@ -49,7 +49,7 @@
   const btn=$("socialDm");btn.disabled=true;
   try{
    const {data:target,error:findError}=await sb.from("profiles").select("id,username,display_name").eq("username",username).maybeSingle();
-   if(findError)throw findError;if(!target)return status("این نام کاربری پیدا نشد.");
+   if(findError)throw findError;if(!target)return status("این نام کاربری پیدا نشد.");if(target.id===user.id)return status("نمی‌توانی به خودت پیام بدهی.");
    const title=(target.display_name||target.username)+" · @"+target.username;
    const {data:r,error}=await sb.from("social_rooms").insert({room_type:"dm",title,owner_id:user.id,visibility:"private"}).select().single();
    if(error)throw error;
