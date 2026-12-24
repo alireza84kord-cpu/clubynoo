@@ -45,7 +45,7 @@
  </div>
 </section>
 <div id="app" style="display:none">
- <header class="topbar"><div class="top-left"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>پیام‌رسان شما</small></div></div><div class="userbox"><div class="avatar" id="userAvatar">C</div><span id="currentUsername"></span><button id="logoutBtn" class="ghost">خروج</button></div></header>
+ <header class="topbar"><div class="top-left"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>پیام‌رسان و شبکه اجتماعی</small></div></div><div class="top-search-wrap"><span aria-hidden="true">⌕</span><input id="topQuickSearch" type="search" placeholder="جستجو در کلابینو..." autocomplete="off" aria-label="جستجو در کلابینو"></div><div class="userbox"><div class="avatar" id="userAvatar">C</div><span id="currentUsername"></span><button id="logoutBtn" class="ghost">خروج</button></div></header>
  <main class="workspace">
   <aside class="sidebar">
    <div class="sidebar-head">
@@ -83,5 +83,5 @@
  setMode();restore();
 })();
 </script>
-<script src="./social.js?v=clubyno-messenger-6"></script><script src="./premium.js?v=3"></script>
+<script src="./social.js?v=clubyno-messenger-7"></script><script src="./premium.js?v=3"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.dispatchEvent(new Event("input",{bubbles:true}));target.focus();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
