@@ -39,7 +39,7 @@
       club=reloaded.data;
     }
     currentClub=club;
-    const {data:players,error:pe}=await sb.from("players").select("id,first_name,last_name,position,shirt_number,overall,speed,shooting,passing,dribbling,defending,physical,stamina,morale,fatigue,age").eq("club_id",club.id).order("overall",{ascending:false});
+    const {data:players,error:pe}=await sb.from("players").select("id,first_name,last_name,position,shirt_number,overall,speed,shooting,passing,dribbling,defending,physical,stamina,morale,fatigue,age").eq("club_id",club.id).order("shirt_number",{ascending:true});
     if(pe)throw pe;
     state.club=club.name;state.short=club.name.slice(0,3).toUpperCase();
     state.stadium=club.stadium_name||"ورزشگاه اختصاصی";state.clubProfileImage=club.profile_image_url||"";
