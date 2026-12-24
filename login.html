@@ -37,8 +37,7 @@ let mode="login";
 const $=id=>document.getElementById(id);
 function paint(){ $("heading").textContent=mode==="login"?"ورود به بازی":"ساخت حساب CLUBYNO";$("displayWrap").hidden=mode==="login";$("submit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";$("toggle").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";$("status").textContent="";}
 $("toggle").onclick=()=>{mode=mode==="login"?"signup":"login";paint();};
-$("form").onsubmit=async e=>{
- e.preventDefault();
+$("submit").onclick=async()=>{
  const username=$("username").value.trim().toLowerCase(),password=$("password").value,display_name=$("display").value.trim();
  if(!/^[a-z0-9_]{3,20}$/.test(username)){ $("status").textContent="نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.";return;}
  if(password.length<8||password.length>72){$("status").textContent="رمز عبور باید حداقل ۸ نویسه باشد.";return;}
