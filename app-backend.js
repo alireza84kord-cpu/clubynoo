@@ -133,6 +133,6 @@
     }catch(e){message("clubProfileStatus","بارگذاری ناموفق بود: "+(e.message||"خطای سرور"),true);}
     finally{if(button)button.disabled=false;}
   };
-  window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;}};
+  window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;},updateShirtNumber:async function(playerId,number){if(!currentUser||!currentClub)throw new Error("نشست فعال نیست");const {error}=await sb.from("players").update({shirt_number:number}).eq("id",playerId).eq("club_id",currentClub.id);if(error)throw error;}};
   bootstrap();
 })();
