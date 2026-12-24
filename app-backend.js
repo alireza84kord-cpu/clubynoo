@@ -152,6 +152,6 @@
       message("clubLogoStatus","لوگوی رسمی ذخیره شد.");
     }catch(e){message("clubLogoStatus","ذخیره لوگو ناموفق بود: "+e.message,true);}
   };
-  window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;},updateShirtNumber:async function(playerId,number){if(!currentUser||!currentClub)throw new Error("نشست فعال نیست");const {error}=await sb.from("players").update({shirt_number:number}).eq("id",playerId).eq("club_id",currentClub.id);if(error)throw error;}};
+  window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;},updateShirtNumber:async function(playerId,number){if(!currentUser||!currentClub)throw new Error("نشست فعال نیست");const {error}=await sb.from("players").update({shirt_number:number}).eq("id",playerId).eq("club_id",currentClub.id);if(error)throw error;},recordMatchResult:async function(payload){if(!currentUser||!currentClub)throw new Error("برای ذخیره نتیجه وارد حساب شو");const {data,error}=await sb.rpc("record_clubyno_match_result",{p_home_club_id:currentClub.id,p_home_score:payload.homeScore,p_away_score:payload.awayScore,p_home_power:payload.homePower,p_away_power:payload.awayPower,p_home_lineup:payload.homeLineup,p_away_lineup:payload.awayLineup,p_events:payload.events,p_stats:payload.stats});if(error)throw error;return data;}};
   bootstrap();
 })();
