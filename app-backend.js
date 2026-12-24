@@ -56,7 +56,7 @@
     showGate("auth");updateAuthMode();
     const {data:{session},error}=await sb.auth.getSession();
     if(error){message("authMessage","خطا در بررسی نشست: "+error.message,true);return;}
-    if(!session){location.replace("./login.html");return;}
+    if(!session){showGate("auth");updateAuthMode();message("authMessage","برای ورود، نام کاربری و رمز عبور را وارد کن.");return;}
     currentUser=session.user;
     try{await loadClub();}catch(e){message("authMessage","خطا در دریافت باشگاه: "+e.message,true);}
   }
