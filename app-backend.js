@@ -64,10 +64,12 @@
   $("authSubmit").addEventListener("click",async()=>{
     const username=$("authUsername").value.trim().toLowerCase();
     const password=$("authPassword").value;
-    const displayName=$("displayName").value.trim();\n    const ownerPhone=$("ownerPhoneGate").value.replace(/[\\s-]/g,"");
+    const displayName=$("displayName").value.trim();
+    const ownerPhone=$("ownerPhoneGate").value.replace(/[\s-]/g,"");
     if(!/^[a-z0-9_]{3,20}$/.test(username)){message("authMessage","نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.",true);return;}
     if(password.length<8||password.length>72){message("authMessage","رمز عبور باید حداقل ۸ و حداکثر ۷۲ نویسه باشد.",true);return;}
-    if(mode==="signup"&&(displayName.length<3||displayName.length>32||!/^[آ-ی۰-۹‌ ]+$/.test(displayName))){message("authMessage","نام باشگاه باید ۳ تا ۳۲ نویسه و فقط فارسی باشد.",true);return;}\n    if(mode==="signup"&&!/^09[0-9]{9}$/.test(ownerPhone)){message("authMessage","شماره موبایل بازیابی باید ۱۱ رقم و با ۰۹ شروع شود.",true);return;}
+    if(mode==="signup"&&(displayName.length<3||displayName.length>32||!/^[آ-ی۰-۹‌ ]+$/.test(displayName))){message("authMessage","نام باشگاه باید ۳ تا ۳۲ نویسه و فقط فارسی باشد.",true);return;}
+    if(mode==="signup"&&!/^09[0-9]{9}$/.test(ownerPhone)){message("authMessage","شماره موبایل بازیابی باید ۱۱ رقم و با ۰۹ شروع شود.",true);return;}
     const b=$("authSubmit");b.disabled=true;message("authMessage","در حال ارتباط امن با سرور...");
     try{
       const response=await fetch(SUPABASE_URL+"/functions/v1/clubyno-player-auth",{
