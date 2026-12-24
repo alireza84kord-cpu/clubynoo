@@ -51,6 +51,7 @@
     $("accessGate").style.display="none";
     const p=$("clubIdentity");if(p)p.textContent=club.name+" · مدیر باشگاه";
     render();
+    if(window.clubynoBackend?.loadMatchHistory)await window.clubynoBackend.loadMatchHistory();
   }
   async function bootstrap(){
     showGate("auth");updateAuthMode();
@@ -152,6 +153,13 @@
       message("clubLogoStatus","لوگوی رسمی ذخیره شد.");
     }catch(e){message("clubLogoStatus","ذخیره لوگو ناموفق بود: "+e.message,true);}
   };
-  window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;},updateShirtNumber:async function(playerId,number){if(!currentUser||!currentClub)throw new Error("نشست فعال نیست");const {error}=await sb.from("players").update({shirt_number:number}).eq("id",playerId).eq("club_id",currentClub.id);if(error)throw error;},recordMatchResult:async function(payload){if(!currentUser||!currentClub)throw new Error("برای ذخیره نتیجه وارد حساب شو");const {data,error}=await sb.rpc("record_clubyno_match_result",{p_home_club_id:currentClub.id,p_home_score:payload.homeScore,p_away_score:payload.awayScore,p_home_power:payload.homePower,p_away_power:payload.awayPower,p_home_lineup:payload.homeLineup,p_away_lineup:payload.awayLineup,p_events:payload.events,p_stats:payload.stats});if(error)throw error;return data;}};
+  window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;},updateShirtNumber:async function(playerId,number){if(!currentUser||!currentClub)throw new Error("نشست فعال نیست");const {error}=await sb.from("players").update({shirt_number:number}).eq("id",playerId).eq("club_id",currentClub.id);if(error)throw error;},recordMatchResult:async function(payload){if(!currentUser||!currentClub)throw new Error("برای ذخیره نتیجه وارد حساب شو");const {data,error}=await sb.rpc("record_clubyno_match_result",{p_home_club_id:currentClub.id,p_home_score:payload.homeScore,p_away_score:payload.awayScore,p_home_power:payload.homePower,p_away_power:payload.awayPower,p_home_lineup:payload.homeLineup,p_away_lineup:payload.awayLineup,p_events:payload.events,p_stats:payload.stats});if(error)throw error;return data;},loadMatchHistory:async function(){
+  const target=$("matchHistoryRows");if(!target||!currentClub)return;
+  const {data,error}=await sb.from("match_engine_results").select("id,home_score,away_score,created_at").eq("home_club_id",currentClub.id).order("created_at",{ascending:false}).limit(5);
+  target.innerHTML="";
+  if(error){target.textContent="دریافت نتایج ناموفق بود: "+error.message;return;}
+  if(!data?.length){target.textContent="هنوز مسابقه ثبت‌شده‌ای برای این باشگاه وجود ندارد.";return;}
+  data.forEach(row=>{const line=document.createElement("div");line.className="row";const date=document.createElement("span");date.textContent=new Date(row.created_at).toLocaleString("fa-IR",{dateStyle:"short",timeStyle:"short"})+" · حریف هوش مصنوعی";const score=document.createElement("b");score.textContent=Number(row.home_score).toLocaleString("fa-IR")+" - "+Number(row.away_score).toLocaleString("fa-IR");line.append(date,score);target.appendChild(line);});
+}};
   bootstrap();
 })();
