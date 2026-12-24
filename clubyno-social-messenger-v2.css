@@ -206,3 +206,21 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .cx-explore-search{gap:5px;padding:7px}
  .cx-explore-search button{min-width:70px;padding:8px!important;font-size:10px}
 }
+
+#cxChatSearch{display:flex;align-items:center;gap:9px;margin:12px 10px 8px;padding:9px 12px;border:1px solid #e4ebf4;border-radius:14px;background:#f7f9fc;color:#8192a8}
+#cxChatSearch>span{font-size:23px;line-height:1}
+#cxChatSearch input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:8px 4px!important;color:#263a54!important;font-size:12px}
+#cxChatSearch button{width:28px;height:28px;border:0;border-radius:9px;background:#e8eef6;color:#71849c;font-size:18px}
+#socialRooms [hidden]{display:none!important}
+#socialRooms .cx-search-empty{margin:12px;color:#8798ad;text-align:center;font-size:11px}
+#cx-feed .cx-section-head{max-width:760px;margin:0 auto 18px}
+#cx-feed .cx-icon-btn{cursor:pointer;transition:transform .2s,background .2s}
+#cx-feed .cx-icon-btn:active{transform:rotate(90deg)}
+#cxFeed .cxuser .cxmuted{margin-top:4px}
+#cxFeed .cxcomment button{white-space:nowrap}
+#cxFeed .cxcomment input{min-height:42px}
+#cxFeed .cxcomment{padding:10px 15px 15px!important;border-top:1px solid #f0f3f7}
+#cxStories .cxstory{flex:0 0 74px;cursor:pointer}
+#cxStories .cxstory:active{transform:scale(.96)}
+#cx-explore .empty{grid-column:1/-1;padding:40px 10px}
+@media(max-width:760px){#cxChatSearch{margin:9px 5px 6px;padding:7px 10px}#cx-feed .cx-section-head{margin-bottom:13px}}
