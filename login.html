@@ -29,10 +29,10 @@ button.alt{background:#203a30;color:#eef8ef;border:1px solid #47705a}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const URL="https://kszujtwamxcgxsgcghjp.supabase.co";
+const SUPABASE_URL="https://kszujtwamxcgxsgcghjp.supabase.co";
 const KEY="sb_publishable_b1KrToW1oehkz5FQjcHQhQ_vBUJq1Xl";
 let sb=null;
-function getClient(){if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کن.");if(!sb)sb=window.supabase.createClient(URL,KEY);return sb;}
+function getClient(){if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کن.");if(!sb)sb=window.supabase.createClient(SUPABASE_URL,KEY);return sb;}
 let mode="login";
 const $=id=>document.getElementById(id);
 function paint(){ $("heading").textContent=mode==="login"?"ورود به بازی":"ساخت حساب CLUBYNO";$("displayWrap").hidden=mode==="login";$("submit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";$("toggle").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";$("status").textContent="";}
