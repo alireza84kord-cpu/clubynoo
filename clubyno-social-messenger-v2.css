@@ -377,3 +377,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @keyframes clubyno-pulse{to{opacity:.35;transform:scale(.75)}}
 .social-message>small{color:#8a9bb0}
 .social-message.mine>small{color:#3976b5}
+
+/* Native Clubyno 1:1 call experience */
+.clubyno-call{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:18px;background:rgba(7,15,28,.78);backdrop-filter:blur(16px)}
+.clubyno-call-card{width:min(100%,390px);min-height:360px;padding:26px 22px 22px;border:1px solid #ffffff25;border-radius:26px;background:linear-gradient(155deg,#172b46,#0d1828);box-shadow:0 28px 90px #0008;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px}
+.clubyno-call-orb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4c9dff,#2563d8);font-size:30px;font-weight:900;box-shadow:0 10px 35px #347fe455}
+.clubyno-call-card b{font-size:17px}.clubyno-call-card small{color:#b6c7dc;font-size:12px}
+.clubyno-call-card video{width:100%;max-height:300px;object-fit:cover;border-radius:17px;background:#050a12}
+#callLocal{width:100px;height:130px;object-fit:cover;position:absolute;right:calc(50% - 170px);bottom:110px;border:2px solid #fff}
+.clubyno-call-actions{display:flex;gap:10px;margin-top:auto;padding-top:12px}
+.clubyno-call-actions button{border:0;border-radius:13px;padding:12px 20px;font-size:13px;font-weight:800;color:#fff}
+.clubyno-call-actions .accept{background:#18a66a}.clubyno-call-actions .reject{background:#dc4053}
+@media(max-width:600px){.clubyno-call{padding:0}.clubyno-call-card{width:100%;height:100dvh;border-radius:0;justify-content:center}.clubyno-call-card video{max-height:42dvh}#callLocal{right:18px;bottom:140px;width:86px;height:112px}}
