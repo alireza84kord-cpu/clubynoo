@@ -71,9 +71,11 @@ $("submit").onclick=async()=>{
   const raw=await res.text();let data;try{data=JSON.parse(raw);}catch{throw new Error("پاسخ سرور معتبر نیست؛ آدرس سرویس احراز هویت را بررسی می‌کنیم.");}if(!res.ok)throw new Error(data.error||"ورود ناموفق بود.");
   const {error}=await getClient().auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(error)throw error;
   if(mode==="signup"){
-   const {data:clubId,error:clubError}=await getClient().rpc("create_club_with_squad",{p_name:display_name,p_city:null,p_stadium:"ورزشگاه اختصاصی"});
-   if(clubError)throw new Error("حساب ساخته شد، اما ساخت باشگاه با همان نام نمایشی ناموفق بود: "+clubError.message);
-   if(!clubId)throw new Error("حساب ساخته شد، اما شناسه باشگاه دریافت نشد.");
+   const client=getClient();
+   const {data:{user}}=await client.auth.getUser();
+   const {data:existingClub,error:lookupError}=await client.from("clubs").select("id").eq("owner_id",user.id).maybeSingle();
+   if(lookupError)throw new Error("بررسی باشگاه قبلی ناموفق بود: "+lookupError.message);
+   if(!existingClub){const {data:clubId,error:clubError}=await client.rpc("create_club_with_squad",{p_name:display_name,p_city:null,p_stadium:"ورزشگاه اختصاصی"});if(clubError)throw new Error("حساب ساخته شد، اما ساخت باشگاه با نام تیم ناموفق بود: "+clubError.message);if(!clubId)throw new Error("حساب ساخته شد، اما شناسه باشگاه دریافت نشد.");}
   }
   $("status").textContent="ورود موفق؛ در حال انتقال به بازی...";
   location.replace("./index.html?session="+Date.now());
