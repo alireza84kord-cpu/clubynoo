@@ -135,6 +135,23 @@
     }catch(e){message("clubProfileStatus","بارگذاری ناموفق بود: "+(e.message||"خطای سرور"),true);}
     finally{if(button)button.disabled=false;}
   };
+  window.uploadClubLogo=async function(){
+    const file=$("clubLogoFile")?.files?.[0];
+    if(!file)return message("clubLogoStatus","ابتدا لوگو را از گالری انتخاب کن.",true);
+    if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024)return message("clubLogoStatus","فقط PNG/JPG/WEBP تا حجم ۵ مگابایت مجاز است.",true);
+    if(!currentUser||!currentClub)return message("clubLogoStatus","ابتدا وارد حساب شو.",true);
+    message("clubLogoStatus","در حال بارگذاری لوگو...");
+    try{
+      const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+      const path=currentUser.id+"/club-logo-"+Date.now()+"."+ext;
+      const {error:up}=await sb.storage.from("club-profiles").upload(path,file,{upsert:true,contentType:file.type,cacheControl:"3600"});if(up)throw up;
+      const {data}=sb.storage.from("club-profiles").getPublicUrl(path);
+      const {error}=await sb.from("clubs").update({logo_url:data.publicUrl}).eq("id",currentClub.id).eq("owner_id",currentUser.id);if(error)throw error;
+      currentClub={...currentClub,logo_url:data.publicUrl};state.clubLogo=data.publicUrl;
+      const img=$("clubLogoPreview");if(img)img.src=data.publicUrl;
+      message("clubLogoStatus","لوگوی رسمی ذخیره شد.");
+    }catch(e){message("clubLogoStatus","ذخیره لوگو ناموفق بود: "+e.message,true);}
+  };
   window.clubynoBackend={client:sb,get user(){return currentUser;},get club(){return currentClub;},updateShirtNumber:async function(playerId,number){if(!currentUser||!currentClub)throw new Error("نشست فعال نیست");const {error}=await sb.from("players").update({shirt_number:number}).eq("id",playerId).eq("club_id",currentClub.id);if(error)throw error;}};
   bootstrap();
 })();
