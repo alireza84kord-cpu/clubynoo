@@ -267,4 +267,4 @@ function resetGame(){if(confirm("تمام پیشرفت ذخیره‌شده پا�
 try{let s=JSON.parse(localStorage.getItem("clubyno-save"));if(s)state={...state,...s}}catch(e){}
 state.players.forEach((p,i)=>{if(!p.number)p.number=i+1});ensureBench();
 render();document.getElementById("clock").textContent="00:00";
-</script><script src="./match-engine.js?v=match-v4-visual"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./app-backend.js?v=clubyno-auth-gallery-v5"></script><script src="./social.js?v=1"></script></body></html>
+</script><script src="./match-engine.js?v=match-v4-visual"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./app-backend.js?v=clubyno-auth-gallery-v6"></script><script src="./social.js?v=1"></script></body></html>
