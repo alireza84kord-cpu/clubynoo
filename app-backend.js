@@ -16,7 +16,7 @@
     $("authTitle").textContent=mode==="login"?"ورود به CLUBYNO":"ساخت حساب CLUBYNO";
     $("authSubmit").textContent=mode==="login"?"ورود به بازی":"ثبت‌نام و ورود";
     $("displayNameWrap").style.display=mode==="login"?"none":"block";
-    $("usernameWrap").style.display=mode==="login"?"none":"block";
+    $("usernameWrap").style.display="block";
     $("switchAuth").textContent=mode==="login"?"حساب نداری؟ ثبت‌نام کن":"قبلاً حساب ساختی؟ وارد شو";
     message("authMessage","");
   }
@@ -48,22 +48,25 @@
   }
   $("switchAuth").addEventListener("click",()=>{mode=mode==="login"?"signup":"login";updateAuthMode();});
   $("authSubmit").addEventListener("click",async()=>{
-    const email=$("authEmail").value.trim(),password=$("authPassword").value;
     const username=$("authUsername").value.trim().toLowerCase();
-    if(!email||!password){message("authMessage","ایمیل و رمز عبور را وارد کن.",true);return;}
-    if(mode==="signup"&&!/^[a-z0-9_]{3,20}$/.test(username)){message("authMessage","نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.",true);return;}
-    const b=$("authSubmit");b.disabled=true;message("authMessage","در حال ارتباط با سرور...");
+    const password=$("authPassword").value;
+    const displayName=$("displayName").value.trim();
+    if(!/^[a-z0-9_]{3,20}$/.test(username)){message("authMessage","نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.",true);return;}
+    if(password.length<8||password.length>72){message("authMessage","رمز عبور باید حداقل ۸ و حداکثر ۷۲ نویسه باشد.",true);return;}
+    if(mode==="signup"&&!displayName){message("authMessage","نام نمایشی را وارد کن.",true);return;}
+    const b=$("authSubmit");b.disabled=true;message("authMessage","در حال ارتباط امن با سرور...");
     try{
-      let result;
-      if(mode==="signup"){
-        result=await sb.auth.signUp({email,password,options:{data:{username,display_name:$("displayName").value.trim()||username}}});
-        if(result.error)throw result.error;
-        if(!result.data.session){message("authMessage","حساب ساخته شد. ایمیل تأیید را باز کن و سپس وارد شو.");return;}
-      }else{
-        result=await sb.auth.signInWithPassword({email,password});
-        if(result.error)throw result.error;
-      }
-      currentUser=result.data.user||result.data.session.user;
+      const response=await fetch(SUPABASE_URL+"/functions/v1/clubyno-player-auth",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
+        body:JSON.stringify({action:mode==="signup"?"register":"login",username,password,display_name:displayName})
+      });
+      const payload=await response.json();
+      if(!response.ok)throw new Error(payload.error||"ورود یا ثبت‌نام ناموفق بود.");
+      if(!payload.session?.access_token||!payload.session?.refresh_token)throw new Error("نشست ورود از سرور دریافت نشد.");
+      const {data,error}=await sb.auth.setSession({access_token:payload.session.access_token,refresh_token:payload.session.refresh_token});
+      if(error)throw error;
+      currentUser=data.user||payload.user;
       await loadClub();
     }catch(e){message("authMessage",e.message||"ورود ناموفق بود.",true);}
     finally{b.disabled=false;}
