@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111b2b"><title>CLUBYNO — پیام‌رسان</title>
+<meta name="theme-color" content="#111b2b"><meta name="description" content="پیام‌رسان و شبکه اجتماعی CLUBYNO"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>CLUBYNO — پیام‌رسان</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1624;--panel:#172436;--panel2:#1d2d42;--line:#2b4058;--text:#f4f7fb;--muted:#9fb0c4;--accent:#5cc7a5;--accent2:#85e0c1;--danger:#ff8181}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
@@ -54,7 +54,7 @@
    <div id="socialRooms" class="room-list"><div class="empty">در حال بارگذاری گفتگوها...</div></div>
   </aside>
   <section class="chat-panel">
-   <div class="chat-head"><div><h2 id="socialActiveTitle">به CLUBYNO خوش آمدی</h2><small>پیام‌های آنلاین</small></div><button id="socialRefresh" class="ghost">تازه‌سازی</button></div>
+   <div class="chat-head"><div><h2 id="socialActiveTitle">به CLUBYNO خوش آمدی</h2><small>پیام‌های آنلاین</small></div><div style="display:flex;gap:6px"><button id="manageMembers" class="ghost">اعضا</button><button id="socialRefresh" class="ghost">تازه‌سازی</button></div></div>
    <div id="socialMessages" class="messages"><div class="empty">برای شروع، یک گفت‌وگو بساز یا با نام کاربری مخاطب پیام بده.</div></div>
    <div class="composer"><textarea id="socialBody" class="field" placeholder="پیامت را بنویس..." disabled></textarea><label class="ghost" style="display:grid;place-items:center;min-width:46px" title="پیوست">📎<input id="attachFile" type="file" hidden></label><button id="socialSend" class="primary" disabled>ارسال</button></div>
    <div id="socialStatus" class="status">برای شروع یک گفت‌وگو انتخاب کن.</div>
@@ -82,4 +82,4 @@
 })();
 </script>
 <script src="./social.js?v=clubyno-messenger-4"></script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
