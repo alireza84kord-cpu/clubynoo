@@ -66,7 +66,7 @@
   $("aiMessages").scrollTop=$("aiMessages").scrollHeight;$("aiStatus").textContent="در حال اتصال امن به هوش مصنوعی...";
   try{
    const {data,error}=await sb.functions.invoke("clubyno-ai",{body:{conversation_id:aiConversation.id,message}});
-   if(error)throw new Error(error.message||"ارتباط با هوش مصنوعی ناموفق بود.");
+   if(error){let detail=error.message||"ارتباط با هوش مصنوعی ناموفق بود.";try{const payload=await error.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}
    if(data?.error)throw new Error(data.error);
    if(!data?.answer)throw new Error("پاسخی از هوش مصنوعی دریافت نشد.");
    const title=message.replace(/\s+/g," ").slice(0,55);
