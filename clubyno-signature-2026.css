@@ -222,3 +222,26 @@ button:active{transform:scale(.97)}
  .composer{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}
  .status{font-size:9px!important;padding:3px 8px!important}
 }
+
+/* Messenger-only shell: remove all lower social navigation/actions */
+#cxNav,#cxPages{display:none!important}
+#app{min-height:100dvh!important}
+.topbar{grid-template-columns:auto minmax(180px,520px) auto!important}
+.top-left small{font-size:10px!important}
+.workspace{margin-top:0!important;min-height:calc(100dvh - 112px)!important}
+.sidebar-head{position:relative!important}
+.sidebar-head .create-row,.sidebar-head .dm-row{display:none!important}
+.sidebar-head.tg-create-open .create-row,.sidebar-head.tg-create-open .dm-row{display:flex!important;animation:clbIn .18s ease-out both}
+.tg-new-chat{display:flex!important;width:100%!important;min-height:42px!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:10px 0 0!important;padding:8px 14px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#229fe8,#1682ce)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;box-shadow:0 5px 16px #168bd32a!important;cursor:pointer!important}
+.tg-new-chat span{font-size:18px!important;line-height:1!important}
+.sidebar-head.tg-create-open .tg-new-chat{background:#eaf4fc!important;color:#167fc2!important;box-shadow:none!important}
+#cxChatSearch{margin-top:12px!important}
+@media(max-width:820px){
+ #app{height:100dvh!important;min-height:0!important;overflow:hidden!important;padding:6px!important}
+ .topbar{height:54px!important;min-height:54px!important;grid-template-columns:auto minmax(0,1fr) auto!important}
+ .workspace{height:calc(100dvh - 68px)!important;min-height:0!important}
+ .sidebar{height:100%!important;min-height:0!important}
+ .chat-panel{height:100%!important;min-height:0!important}
+ .sidebar-head .create-row,.sidebar-head .dm-row{display:none!important}
+ .sidebar-head.tg-create-open .create-row,.sidebar-head.tg-create-open .dm-row{display:flex!important}
+}
