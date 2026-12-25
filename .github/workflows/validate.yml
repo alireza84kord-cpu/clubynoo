@@ -1,7 +1,7 @@
 name: Validate CLUBYNO scripts
 on:
   push:
-    branches: [main]
+    branches: [main, feature/**]
   pull_request:
     branches: [main]
 jobs:
@@ -16,3 +16,22 @@ jobs:
         run: |
           node --check social.js
           node --check premium.js
+          node --check admin-panel.js
+      - name: Check HTML script blocks and referenced local assets
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(x => x[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate HTML ids: ' + [...new Set(duplicates)].join(', '));
+          const scripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          scripts.forEach((match, i) => {
+            try { new Function(match[1]); }
+            catch (error) { throw new Error('Inline script ' + (i + 1) + ': ' + error.message); }
+          });
+          for (const [, src] of html.matchAll(/<script[^>]+src=["']([^"']+)/g)) {
+            if (src.startsWith('./') && !fs.existsSync(src.slice(2).split('?')[0])) throw new Error('Missing script asset: ' + src);
+          }
+          console.log('HTML ids, inline scripts and local JS assets passed.');
+          NODE
