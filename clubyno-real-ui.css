@@ -123,3 +123,9 @@ button{transition:background .16s ease,transform .16s ease!important}button:acti
  #cx-feed .cx-composer{padding:11px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Mode visibility is controlled by social.js; do not override its inline display state. */
+.workspace[style*="display: none"]{display:none!important}
+#cxPages .cxpage:not(.on){display:none!important}
+#cxPages .cxpage.on{display:block!important}
+@media(max-width:850px){.workspace[style*="display: none"]{display:none!important}}
