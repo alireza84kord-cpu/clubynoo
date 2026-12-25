@@ -134,3 +134,13 @@ button:active{transform:scale(.975)}
  .social-message{max-width:88%!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Navigation iconography */
+#cxNav button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+#cxNav button svg{width:18px!important;height:18px!important;flex:0 0 18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:.9!important}
+#cxNav button.on svg{stroke-width:2.1!important}
+@media(max-width:820px){
+ #cxNav button{flex-direction:column!important;gap:4px!important;min-height:48px!important}
+ #cxNav button svg{width:20px!important;height:20px!important;flex-basis:20px!important}
+ #cxNav button span{font-size:9px!important;line-height:1.2!important}
+}
