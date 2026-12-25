@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111b2b"><meta name="description" content="پیام‌رسان و شبکه اجتماعی CLUBYNO"><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./theme.css?v=5"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>CLUBYNO — پیام‌رسان</title>
+<meta name="theme-color" content="#f4f6fa"><meta name="description" content="پیام‌رسان و شبکه اجتماعی CLUBYNO"><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./theme.css?v=5"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>CLUBYNO — پیام‌رسان و شبکه اجتماعی</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1624;--panel:#172436;--panel2:#1d2d42;--line:#2b4058;--text:#f4f7fb;--muted:#9fb0c4;--accent:#5cc7a5;--accent2:#85e0c1;--danger:#ff8181}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
@@ -29,12 +29,7 @@
 @media(max-width:820px){#app{padding:8px}.topbar{height:58px;padding:0 11px;margin-bottom:8px}.top-left h1{font-size:16px}.top-left small{display:none}.workspace{grid-template-columns:1fr;gap:8px}.sidebar{min-height:0;max-height:37vh}.sidebar-head{padding:11px}.sidebar-head h2{font-size:15px}.room-list{max-height:calc(37vh - 120px);display:flex;gap:6px;overflow-x:auto;overflow-y:hidden}.social-room{min-width:155px;width:auto;align-self:flex-start}.chat-panel{min-height:54vh}.messages{max-height:none;min-height:30vh}.composer{padding:9px}.composer button{min-width:70px}.userbox span{display:none}}
 @media(max-width:460px){.auth-card{padding:20px}.sidebar{max-height:34vh}.room-list{max-height:calc(34vh - 112px)}.create-row{flex-wrap:wrap}.create-row .field{flex:1 1 100%}.dm-row input{width:50%}.social-message{max-width:90%}.chat-head{height:56px;padding:0 12px}}
 </style>
-<link rel="stylesheet" href="./rubika.css?v=1">
-<link rel="stylesheet" href="./premium-ui.css?v=1">
-<link rel="stylesheet" href="./clubyno-layout.css?v=1">
-<link rel="stylesheet" href="./clubyno-premium-2026.css?v=1">
-<link rel="stylesheet" href="./clubyno-organized.css?v=1">
-<link rel="stylesheet" href="./clubyno-social-messenger-v2.css?v=11">
+<link rel="stylesheet" href="./clubyno-clean-core.css?v=5">
 </head>
 <body>
 <section id="accessGate">
@@ -54,10 +49,18 @@
   <aside class="sidebar">
    <div class="sidebar-head">
     <h2>گفتگوها</h2>
-    <div class="create-row"><input id="socialTitle" class="field" placeholder="نام گروه یا کانال"><select id="socialKind" class="field" style="max-width:105px"><option value="group">گروه</option><option value="channel">کانال</option></select><button id="socialCreate" class="primary">ساخت</button></div>
-    <div class="dm-row"><input id="dmUsername" class="field" placeholder="نام کاربری مخاطب"><button id="socialDm" class="ghost">پیام جدید</button></div>
+    <details class="new-chat-menu">
+     <summary><span aria-hidden="true">＋</span> گفت‌وگوی جدید</summary>
+     <div class="new-chat-panel">
+      <div class="new-chat-label">شروع گفت‌وگو با کاربر</div>
+      <div class="dm-row"><input id="dmUsername" class="field" placeholder="نام کاربری مخاطب"><button id="socialDm" class="primary">شروع</button></div>
+      <div class="new-chat-divider"></div>
+      <div class="new-chat-label">ساخت فضای گفتگو</div>
+      <div class="create-row"><input id="socialTitle" class="field" placeholder="نام گروه یا کانال"><select id="socialKind" class="field" aria-label="نوع گفتگو"><option value="group">گروه</option><option value="channel">کانال</option></select><button id="socialCreate" class="ghost">ساخت</button></div>
+     </div>
+    </details>
    </div>
-   <div id="socialRooms" class="room-list"><div class="empty">در حال بارگذاری گفتگوها...</div></div>
+   <div id="socialRooms" class="room-list"><div class="empty">گفتگویی انتخاب نشده؛ از «گفت‌وگوی جدید» شروع کن.</div></div>
   </aside>
   <section class="chat-panel">
    <div class="chat-head"><div><h2 id="socialActiveTitle">به CLUBYNO خوش آمدی</h2><small id="chatPresence" class="chat-presence"><i></i> گفتگوهای کلابینو</small></div><div style="display:flex;gap:6px"><button id="callAudio" class="ghost" title="تماس صوتی" aria-label="تماس صوتی">☎</button><button id="callVideo" class="ghost" title="تماس تصویری" aria-label="تماس تصویری">▣</button><button id="manageMembers" class="ghost">اعضا</button><button id="socialRefresh" class="ghost">تازه‌سازی</button></div></div>
@@ -87,5 +90,5 @@
  setMode();restore();
 })();
 </script>
-<script src="./social.js?v=clubyno-messenger-16"></script><script src="./premium.js?v=3"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.focus();const btn=document.getElementById("cxSearchBtn");if(btn)btn.click();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
+<script src="./social.js?v=clubyno-messenger-19"></script><script src="./premium.js?v=4"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.focus();const btn=document.getElementById("cxSearchBtn");if(btn)btn.click();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
