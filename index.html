@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111b2b"><meta name="description" content="پیام‌رسان کلابینو CLUBYNO"><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./theme.css?v=5"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>CLUBYNO — پیام‌رسان</title>
+<meta name="theme-color" content="#111b2b"><meta name="description" content="پیام‌رسان آنلاین CLUBYNO"><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./theme.css?v=5"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>CLUBYNO — پیام‌رسان آنلاین</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1624;--panel:#172436;--panel2:#1d2d42;--line:#2b4058;--text:#f4f7fb;--muted:#9fb0c4;--accent:#5cc7a5;--accent2:#85e0c1;--danger:#ff8181}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
@@ -35,7 +35,15 @@
 <link rel="stylesheet" href="./clubyno-premium-2026.css?v=1">
 <link rel="stylesheet" href="./clubyno-organized.css?v=1">
 <link rel="stylesheet" href="./clubyno-social-messenger-v2.css?v=16"><link rel="stylesheet" href="./clubyno-design-system.css?v=2">
-<link rel="stylesheet" href="./clubyno-real-ui.css?v=2"><link rel="stylesheet" href="./clubyno-signature-2026.css?v=1"></head>
+<link rel="stylesheet" href="./clubyno-real-ui.css?v=2"><link rel="stylesheet" href="./clubyno-signature-2026.css?v=1"><style id="messenger-only-mode">
+/* Messenger-only release: hide legacy social-network, games, AI and football-era navigation. */
+#cxNav button:not([data-mode="chats"]), #cxPages, .cx-admin-shortcut { display:none !important; }
+#cxNav { display:flex !important; justify-content:center !important; width:100% !important; }
+#cxNav button[data-mode="chats"] { display:flex !important; }
+.topbar { gap:12px; }
+.top-left { flex:1; }
+.userbox { flex-shrink:0; }
+</style></head>
 <body>
 <section id="accessGate">
  <div class="auth-card">
@@ -49,7 +57,7 @@
  </div>
 </section>
 <div id="app" style="display:none">
- <header class="topbar"><div class="top-left"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>پیام‌رسان و شبکه اجتماعی</small></div></div><div class="top-search-wrap"><span aria-hidden="true">⌕</span><input id="topQuickSearch" type="search" placeholder="جست‌وجوی گفتگوها، افراد و پیام‌ها" autocomplete="off" aria-label="جستجو در کلابینو"></div><div class="userbox"><div class="avatar" id="userAvatar">C</div><span id="currentUsername"></span><button id="logoutBtn" class="ghost">خروج</button></div></header>
+ <header class="topbar"><div class="top-left"><div class="logo">C</div><div><h1>CLUBYNO</h1><small>پیام‌رسان آنلاین</small></div></div><div class="userbox"><div class="avatar" id="userAvatar">C</div><span id="currentUsername"></span><button id="logoutBtn" class="ghost">خروج</button></div></header>
  <main class="workspace">
   <aside class="sidebar">
    <div class="sidebar-head">
@@ -87,5 +95,5 @@
  setMode();restore();
 })();
 </script>
-<script src="./social.js?v=clubyno-messenger-18"></script><script src="./premium.js?v=3"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.focus();const btn=document.getElementById("cxSearchBtn");if(btn)btn.click();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
+<script src="./social.js?v=clubyno-messenger-18"></script><script>window.addEventListener("clubyno:ready",()=>{const q=document.getElementById("topQuickSearch");if(!q||q.dataset.bound)return;q.dataset.bound="1";const run=()=>{const find=document.querySelector("#cxNav [data-mode=\"find\"]");if(find)find.click();setTimeout(()=>{const target=document.getElementById("cxSearch");if(target){target.value=q.value;target.focus();const btn=document.getElementById("cxSearchBtn");if(btn)btn.click();}},100);};q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});q.addEventListener("focus",()=>{if(!q.value)return;});});</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
