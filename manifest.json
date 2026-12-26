@@ -1,5 +1,5 @@
 {
- "name":"CLUBYNO — پیام‌رسان",
+ "name":"CLUBYNO — پیام‌رسان آنلاین",
  "short_name":"CLUBYNO",
  "lang":"fa",
  "dir":"rtl",
@@ -8,6 +8,6 @@
  "display":"standalone",
  "background_color":"#0d1624",
  "theme_color":"#111b2b",
- "description":"پیام‌رسان و شبکه اجتماعی CLUBYNO",
+ "description":"پیام‌رسان آنلاین CLUBYNO",
  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
