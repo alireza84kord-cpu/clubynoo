@@ -38,8 +38,57 @@ h3{font-size:23px;color:#eff9fa}.sub{color:#9ab4c0;line-height:1.9}.field label{
 .modalbox{background:#082332;border-color:#2d6570}.filter{background:#102e3c}.filter.active{background:#a8f0ed;color:#08222b}.logos{grid-template-columns:repeat(4,1fr);gap:9px}.logo{aspect-ratio:1;border-radius:16px;background:linear-gradient(145deg,#17394a,#071923);border:1px solid #315462;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#d7e9eb;font-size:24px;position:relative;overflow:hidden}.logo:before{content:"";position:absolute;inset:9px 15px 14px;border:2px solid var(--crest-color,#d8b15f);clip-path:polygon(50% 0,100% 17%,91% 76%,50% 100%,9% 76%,0 17%);filter:drop-shadow(0 0 5px var(--crest-color,#d8b15f));opacity:.9}.logo:hover,.logo.selected{border-color:#e7c66f;background:linear-gradient(145deg,#4b3a20,#142c37);box-shadow:0 0 18px #e4c46b44}
 .verify .field input{text-align:center;letter-spacing:9px}
 @media(max-width:760px){.shell{width:min(510px,94vw);padding:24px 0 35px}.card{padding:24px 20px}.logos{grid-template-columns:repeat(4,1fr)}}
+
+/* FOOTBALLINO cinematic turquoise identity */
+:root{--bg:#03151d;--panel:rgba(7,29,39,.88);--gold:#65e9e3;--gold2:#eaffff;--muted:#a6c4cc;--line:rgba(86,226,224,.27);--white:#f4ffff}
+body{background:#03141c;color:#f4ffff}
+body:before{inset:0;background:
+radial-gradient(ellipse at 50% 42%,rgba(21,167,176,.23),transparent 48%),
+linear-gradient(180deg,rgba(1,12,19,.25),rgba(1,11,17,.86)),
+url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+animation:stadiumDrift 22s ease-in-out infinite alternate}
+body:after{background:linear-gradient(90deg,rgba(1,13,20,.48),transparent 50%,rgba(1,13,20,.48)),radial-gradient(ellipse at center,transparent 15%,rgba(0,7,12,.6) 100%)}
+@keyframes stadiumDrift{to{transform:scale(1.08);filter:saturate(1.25) brightness(1.12)}}
+.shell{width:min(540px,94vw);padding:25px 0 35px}
+.brand{margin-bottom:20px}.crest{display:none}.brand h1{font-size:clamp(29px,7vw,39px);letter-spacing:5px;color:#efffff;text-shadow:0 0 18px #4de5e0aa,0 2px 0 #12616b}.brand p{color:#65e9e3;letter-spacing:5px;font-size:10px}
+.layout{display:block}.intro{display:none}
+.card{min-height:0;padding:28px 27px;border-radius:27px;border:1px solid rgba(100,232,230,.3);background:linear-gradient(145deg,rgba(7,37,49,.91),rgba(3,20,30,.94));box-shadow:0 25px 90px #0009,0 0 42px #30cbd51c;backdrop-filter:blur(20px)}
+.tabs{background:#041722;border:1px solid #9af5f022;border-radius:16px}.tab{color:#a9c8d0}.tab.active{background:linear-gradient(110deg,#d9ffff,#48d8d8);color:#05242c;box-shadow:0 0 25px #48d8d866}
+h3{color:#f2ffff}.sub{color:#a9c4cd}.field label{color:#d0e7eb}.field input{background:rgba(2,19,29,.8);border:1px solid #28606b;border-radius:14px;color:#f4ffff;height:55px}.field input:focus{border-color:#61eeea;box-shadow:0 0 0 3px #61eeea20}.field input::placeholder{color:#7999a3}
+.primary{background:linear-gradient(110deg,#d9ffff,#50d9dc);color:#05242c;border-radius:14px;box-shadow:0 7px 28px #42dce044}.primary:hover{box-shadow:0 0 32px #42dce099;animation:none}
+.link,.logo-select small{color:#68e8e5}.hint{color:#8faeb8}.logo-select{background:#041b27;border:1px solid #28606b;border-radius:14px}
+.modalbox{background:#061f2b;border-color:#3b8990}.filter{background:#0d3440;color:#c0e0e4}.filter.active{background:#cfffff;color:#06252e}.logo{background:linear-gradient(145deg,#10414d,#061c28);border-color:#28616d}.logo.selected,.logo:hover{border-color:#73f4ed;background:#124e58;box-shadow:0 0 18px #4ce1dc55}
+.toast{border-color:#3c8b92;background:#092b38;color:white}
+@media(max-width:760px){.shell{width:min(540px,94vw)}.card{padding:24px 20px}}
+/* Full-screen cinematic preloader */
+#footballino-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#020d14;transition:opacity .85s ease,visibility .85s ease}
+#footballino-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#footballino-loader .stadium-scene{position:absolute;inset:0;background:
+radial-gradient(ellipse at 50% 45%,rgba(42,220,219,.23),transparent 38%),
+linear-gradient(180deg,rgba(1,9,15,.08),rgba(1,8,14,.85)),
+url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2200&q=90') center/cover;
+transform:scale(1.12);animation:loaderCamera 12s ease-in-out infinite alternate}
+#footballino-loader .stadium-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020d14aa,transparent 35%,transparent 65%,#020d14aa),linear-gradient(0deg,#020d14 0%,transparent 62%)}
+@keyframes loaderCamera{to{transform:scale(1.02) translateY(-1.5%);filter:saturate(1.35) brightness(1.2)}}
+#footballino-loader .light-beam{position:absolute;top:-30%;width:22vw;height:120%;background:linear-gradient(180deg,transparent,#9affff1a,transparent);filter:blur(24px);transform:rotate(28deg);animation:beam 5s ease-in-out infinite}
+#footballino-loader .light-beam.one{left:8%}#footballino-loader .light-beam.two{right:8%;animation-delay:1.8s}
+@keyframes beam{50%{opacity:.25;transform:rotate(28deg) translateX(35px)}}
+#footballino-loader .loader-content{position:relative;z-index:2;width:min(430px,86vw);text-align:center;padding:28px 18px}
+#footballino-loader .loader-emblem{width:112px;height:128px;margin:0 auto 23px;display:grid;place-items:center;position:relative;clip-path:polygon(50% 0,94% 15%,88% 70%,50% 100%,12% 70%,6% 15%);background:linear-gradient(145deg,#dfffff,#42d4d4 48%,#0d6574);filter:drop-shadow(0 0 24px #4ce8e5aa);animation:crestFloat 3s ease-in-out infinite}
+#footballino-loader .loader-emblem:before{content:"";position:absolute;inset:4px;clip-path:inherit;background:linear-gradient(145deg,#062b37,#03131e)}
+#footballino-loader .loader-emblem span{position:relative;color:#eaffff;font-size:47px;text-shadow:0 0 22px #64ffff}
+@keyframes crestFloat{50%{transform:translateY(-9px);filter:drop-shadow(0 0 36px #4ce8e5)}}
+#footballino-loader .loader-title{font:900 clamp(30px,8vw,43px)/1.2 Vazirmatn,system-ui;letter-spacing:5px;color:#f1ffff;text-shadow:0 0 26px #5ce9e6a6}
+#footballino-loader .loader-tag{font:500 10px Vazirmatn;letter-spacing:5px;color:#73e9e6;margin-top:10px}
+#footballino-loader .loader-status{margin:48px auto 12px;color:#e4ffff;font:500 12px Vazirmatn;letter-spacing:.2px}
+#footballino-loader .loader-track{height:4px;width:100%;border-radius:9px;background:#c6ffff28;overflow:hidden;box-shadow:0 0 16px #3de3e355}
+#footballino-loader .loader-progress{height:100%;width:0;background:linear-gradient(90deg,#4fcfd2,#eaffff);box-shadow:0 0 18px #8fffff;transition:width .22s ease}
+#footballino-loader .loader-meta{display:flex;justify-content:space-between;margin-top:10px;color:#b2d9dd;font:10px Vazirmatn;direction:ltr}
+#footballino-loader .loader-foot{margin-top:30px;color:#a6d1d5;font:10px Vazirmatn;letter-spacing:2px;opacity:.7}
+#footballino-loader .scanline{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 48%,#8affff0a 50%,transparent 52%);background-size:100% 9px;opacity:.3}
+@media(prefers-reduced-motion:reduce){#footballino-loader *,body:before{animation:none!important;transition:none!important}}
 </style></head>
-<body><main class="shell">
+<body>\n<div id="footballino-loader" aria-label="در حال بارگذاری فوتبالینو"><div class="stadium-scene"></div><div class="light-beam one"></div><div class="light-beam two"></div><div class="scanline"></div><div class="loader-content"><div class="loader-emblem"><span>⚽</span></div><div class="loader-title">FOOTBALLINO</div><div class="loader-tag">BUILD YOUR LEGACY</div><div class="loader-status" id="loader-status">در حال آماده‌سازی استادیوم...</div><div class="loader-track"><div class="loader-progress" id="loader-progress"></div></div><div class="loader-meta"><span id="loader-percent">0%</span><span>LOADING EXPERIENCE</span></div><div class="loader-foot">THE GAME IS ABOUT TO BEGIN</div></div></div><main class="shell">
 <header class="brand"><div class="crest">⚽</div><h1>FOOTBALLINO</h1><p>BUILD YOUR LEGACY</p></header>
 <div class="layout">
 <section class="intro"><div><div class="eyebrow">FOOTBALL MANAGEMENT EXPERIENCE</div><h2>میراث فوتبالی<br><span>خودت را بساز.</span></h2><p>باشگاهت را بساز، نشان اختصاصی انتخاب کن و مسیر قهرمانی را آغاز کن. دنیای فوتبالینو منتظر توست.</p></div><div class="features"><span class="chip">۲۰۰ نشان باشگاهی</span><span class="chip">مدیریت حرفه‌ای</span><span class="chip">رقابت و افتخار</span></div></section>
@@ -82,4 +131,7 @@ $('verify').onsubmit=e=>{e.preventDefault();$('verifyMsg').textContent='تأیی
 $('login').onsubmit=e=>{e.preventDefault();$('loginMsg').textContent='ورود واقعی هنوز فعال نیست؛ اتصال سرویس احراز هویت سرور لازم است.'};
 $('forgot').onclick=()=>toast('بازیابی رمز عبور پس از اتصال سرویس ایمیل فعال می‌شود.');
 $('backSignup').onclick=()=>show('signup');
-</script></body></html>
+</script>
+<script>
+(()=>{const root=document.getElementById('footballino-loader');if(!root)return;const bar=document.getElementById('loader-progress'),pct=document.getElementById('loader-percent'),status=document.getElementById('loader-status');const phases=[{at:0,text:'در حال آماده‌سازی استادیوم...'},{at:28,text:'در حال بارگذاری فضای مسابقات...'},{at:57,text:'در حال آماده‌سازی باشگاه‌ها...'},{at:82,text:'تقریباً آماده‌ایم...'},{at:100,text:'به دنیای فوتبالینو خوش آمدی'}];let p=0;const start=performance.now(),duration=3600;function frame(now){const t=Math.min(1,(now-start)/duration);p=Math.min(100,Math.round((1-Math.pow(1-t,2.4))*100));bar.style.width=p+'%';pct.textContent=p+'%';let phase=phases[0];for(const x of phases){if(p>=x.at)phase=x}status.textContent=phase.text;if(t<1)requestAnimationFrame(frame);else setTimeout(()=>root.classList.add('done'),420)}requestAnimationFrame(frame);setTimeout(()=>{if(!root.classList.contains('done'))root.classList.add('done')},6500)})();
+</script>\n</body></html>
