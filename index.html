@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>FOOTBALLINO | ورود و ثبت‌نام</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#07111f;--panel:rgba(13,28,46,.88);--gold:#d7ad59;--gold2:#f4d58c;--muted:#91a0b2;--line:rgba(215,173,89,.22);--white:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Vazirmatn,system-ui,sans-serif;background:#07111f;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(4,11,20,.92),rgba(5,16,29,.76)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85') center/cover;z-index:-2;transform:scale(1.03);animation:stadium 22s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(215,173,89,.14),transparent 48%),linear-gradient(0deg,#07111f 0%,transparent 48%)}
+@keyframes stadium{to{transform:scale(1.1)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes glow{50%{box-shadow:0 0 35px rgba(215,173,89,.28)}}
+.shell{width:min(1100px,94vw);margin:auto;padding:34px 0 52px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.brand{text-align:center;margin-bottom:25px;animation:rise .8s both}.crest{width:72px;height:72px;border:1px solid var(--gold);border-radius:23px;margin:0 auto 12px;display:grid;place-items:center;background:linear-gradient(145deg,#20334a,#091421);color:var(--gold2);font-size:34px;box-shadow:0 0 35px #d7ad5922;transform:rotate(-4deg)}
+.brand h1{font-size:clamp(26px,4vw,40px);letter-spacing:5px;margin:0;color:#fff;font-weight:900}.brand p{margin:5px 0;color:var(--gold);letter-spacing:3px;font-size:11px}
+.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:stretch;animation:rise .8s .12s both}
+.intro,.card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(18px);border-radius:25px;box-shadow:0 25px 80px #0007}
+.intro{padding:34px;display:flex;flex-direction:column;justify-content:space-between;min-height:530px;position:relative;overflow:hidden}.intro:after{content:"⚽";position:absolute;bottom:-55px;left:-20px;font-size:210px;color:#ffffff08;transform:rotate(-20deg)}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px}.intro h2{font-size:clamp(27px,4vw,43px);line-height:1.45;margin:16px 0}.intro h2 span{color:var(--gold2)}.intro p{color:#bac5d1;line-height:2;font-size:14px;max-width:370px}.features{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid #ffffff18;padding:8px 12px;border-radius:30px;color:#d7e0e9;font-size:11px;background:#ffffff08}
+.card{padding:27px;min-height:530px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#071321;border:1px solid #ffffff12;border-radius:13px;padding:5px;gap:5px;margin-bottom:23px}.tab{border:0;background:transparent;color:#9eacbb;padding:12px;border-radius:10px;font:700 14px Vazirmatn;cursor:pointer}.tab.active{background:linear-gradient(120deg,#b88937,#f0d18a);color:#17202b;box-shadow:0 5px 18px #d7ad5933}
+h3{margin:0 0 5px;font-size:23px}.sub{margin:0 0 22px;color:var(--muted);font-size:12px}.form{display:none}.form.active{display:block;animation:rise .35s both}.field{margin:0 0 14px}.field label{display:block;font-size:12px;color:#c7d0da;margin-bottom:7px}.field input{width:100%;height:48px;background:#071522;border:1px solid #26394d;border-radius:11px;padding:0 14px;color:white;font:14px Vazirmatn;outline:none;transition:.2s}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7ad5918}.field input::placeholder{color:#647487}.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px}.link{border:0;background:none;color:var(--gold2);font:12px Vazirmatn;cursor:pointer;padding:4px 0}.primary{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(115deg,#b88937,#f4d58c);color:#152131;font:800 14px Vazirmatn;cursor:pointer;margin-top:8px;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08);animation:glow 1.5s infinite}.hint{font-size:11px;color:#77899b;text-align:center;line-height:1.8;margin:13px 0 0}.error{font-size:11px;color:#ff9a9a;min-height:17px;margin-top:6px}
+.logo-select{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#071522;border:1px solid #26394d;border-radius:11px;padding:10px 12px;cursor:pointer}.chosen{display:flex;align-items:center;gap:10px;font-size:12px}.chosen b{font-size:25px}.logo-select small{color:var(--gold2)}
+.modal{position:fixed;inset:0;background:#020812d9;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modalbox{width:min(690px,100%);max-height:85vh;overflow:auto;background:#0c1a2a;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 25px 90px #000b}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.modalhead h3{font-size:18px}.close{border:1px solid #ffffff22;background:#15263a;color:#fff;border-radius:9px;padding:7px 12px;cursor:pointer}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.filter{background:#14263a;color:#b8c4d0;border:1px solid #ffffff12;border-radius:20px;padding:7px 12px;font:11px Vazirmatn;cursor:pointer}.filter.active{color:#182331;background:var(--gold2)}.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.logo{border:1px solid #ffffff14;background:#102237;border-radius:12px;aspect-ratio:1;display:grid;place-items:center;font-size:28px;cursor:pointer}.logo:hover,.logo.selected{border-color:var(--gold);background:#49391f;transform:translateY(-2px)}.verify{text-align:center}.verify .field input{text-align:center;letter-spacing:9px;font-size:22px;direction:ltr}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172c40;border:1px solid var(--line);color:white;padding:12px 18px;border-radius:12px;font-size:12px;display:none;z-index:20;max-width:90vw;text-align:center}.toast.show{display:block}
+@media(max-width:760px){.shell{padding:24px 0}.layout{grid-template-columns:1fr}.intro{min-height:220px;padding:23px}.intro h2{font-size:28px;margin:8px 0}.intro p{margin:4px 0 15px}.card{min-height:auto;padding:22px}.brand{margin-bottom:18px}.logos{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body><main class="shell">
+<header class="brand"><div class="crest">⚽</div><h1>FOOTBALLINO</h1><p>BUILD YOUR LEGACY</p></header>
+<div class="layout">
+<section class="intro"><div><div class="eyebrow">FOOTBALL MANAGEMENT EXPERIENCE</div><h2>میراث فوتبالی<br><span>خودت را بساز.</span></h2><p>باشگاهت را بساز، نشان اختصاصی انتخاب کن و مسیر قهرمانی را آغاز کن. دنیای فوتبالینو منتظر توست.</p></div><div class="features"><span class="chip">۲۰۰ نشان باشگاهی</span><span class="chip">مدیریت حرفه‌ای</span><span class="chip">رقابت و افتخار</span></div></section>
+<section class="card">
+<div class="tabs"><button class="tab active" data-tab="login">ورود</button><button class="tab" data-tab="signup">ثبت‌نام</button></div>
+<form id="login" class="form active"><h3>خوش برگشتی</h3><p class="sub">برای ورود به باشگاهت اطلاعاتت را وارد کن.</p>
+<div class="field"><label for="loginEmail">ایمیل</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+<div class="field"><label for="loginPassword">رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="رمز عبور" required></div>
+<div class="rowline"><span class="hint">ورود امن به حساب باشگاه</span><button type="button" class="link" id="forgot">بازیابی رمز عبور؟</button></div>
+<button class="primary" type="submit">ورود به بازی</button><div class="error" id="loginMsg" role="status"></div></form>
+<form id="signup" class="form"><h3>ساخت باشگاه جدید</h3><p class="sub">هویت باشگاهت را انتخاب کن و وارد رقابت شو.</p>
+<div class="field"><label for="clubName">نام باشگاه · فقط حروف فارسی</label><input id="clubName" maxlength="32" placeholder="مثلاً: شاهین زاگرس" required></div>
+<div class="field"><label>نشان باشگاه · انتخاب از ۲۰۰ نشان</label><button type="button" class="logo-select" id="openLogos"><span class="chosen"><b id="chosenIcon">🦅</b><span id="chosenName">عقاب طلایی</span></span><small>مشاهده ۲۰۰ نشان ←</small></button><input id="logoValue" type="hidden" value="🦅"></div>
+<div class="field"><label for="signupEmail">ایمیل</label><input id="signupEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+<div class="field"><label for="signupPassword">رمز عبور</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="حداقل ۸ نویسه" required></div>
+<div class="field"><label for="confirmPassword">تأیید رمز عبور</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="رمز عبور را دوباره وارد کن" required></div>
+<button class="primary" type="submit">ادامه و تأیید ایمیل</button><div class="error" id="signupMsg" role="status"></div><p class="hint">هر ایمیل فقط برای ساخت یک حساب قابل استفاده است.</p></form>
+<form id="verify" class="form verify"><h3>تأیید ایمیل</h3><p class="sub">کد تأیید ارسال‌شده به ایمیلت را وارد کن.</p><div class="field"><label for="otp">کد ۶ رقمی تأیید</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="------" required></div><button class="primary" type="submit">تأیید کد و ساخت حساب</button><div class="error" id="verifyMsg" role="status"></div><button type="button" class="link" id="backSignup">بازگشت به ثبت‌نام</button></form>
+</section></div></main>
+<div class="modal" id="logoModal"><div class="modalbox"><div class="modalhead"><h3>انتخاب نشان باشگاه</h3><button class="close" id="closeLogos">بستن</button></div><p class="sub">از میان ۲۰۰ نشان تخیلی، هویت باشگاهت را انتخاب کن.</p><div class="filters" id="filters"></div><div class="logos" id="logos"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('.tab')], forms=['login','signup','verify'];
+function show(id){forms.forEach(x=>$(x).classList.toggle('active',x===id));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3500)}
+const groups={ 'جانوران افسانه‌ای':'🐉🦅🦁🐺🦊🐻🐯🦄🐲🦖🦂🦈🐍🦇🦉🦚🦜🐆🐅🦍🐘🦏🦬🐃🐎🦌🐐🐏🐗🦛🐊🐢🦎🐙🦑🦀🦞🦐🦋🐝🕷️',
+'فوتبالی':'⚽🥅🏟️🏆🥇🥈🥉🎖️🏅🎽👟🧤📣🚩🏁🎯🔥💥⚡🌪️🛡️⚔️👑💪🏃🏃‍♂️🤺🥊🏹🎳🏉🏈🏀⚾🎾🏐🏓🏸🥏⛳',
+'سلطنتی':'👑♛♜♞♚⚜️🏰🗡️🛡️💎💠🔱⚱️🏺🦚🌟✨☀️🌙⭐🌠💫🔰🏵️🎗️🎖️🏆🥇🦁🐉🦅🦄',
+'طبیعت':'🌲🌳🌴🌵🌿🍀☘️🍃🍂🍁🌾🌻🌼🌷🌹🥀🌺🌸💐🍄🌊💧❄️🌈🌋⛰️🏔️🏕️🌅🌄🌤️🌪️🌫️🌱🌍🌎🌏🌑🌕🌞🌛',
+'کیهانی':'🌌🌠🌟⭐✨💫☄️🪐🌍🌎🌏🌙🌑🌒🌓🌔🌕🌖🌗🌘☀️🌞🌝🌚🌛🌜🚀🛸👽🔭🌌⚡🔥💥🌀🔮💎🧿🪬'};
+let all=[],idx=1;Object.entries(groups).forEach(([cat,str])=>[...str].forEach((emoji,i)=>all.push({emoji,cat,name:cat+' · نشان '+(i+1)})));
+const base=all.slice();while(all.length<200){const b=base[(all.length*7)%base.length];all.push({...b,name:b.cat+' · نشان ویژه '+(all.length+1)})}all=all.slice(0,200);
+let selected=all[0],filter='همه دسته‌ها';
+function draw(){const cats=['همه دسته‌ها',...Object.keys(groups)];$('filters').innerHTML=cats.map(c=>'<button type="button" class="filter '+(c===filter?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join('');$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.cat;draw()});const list=all.filter(x=>filter==='همه دسته‌ها'||x.cat===filter);$('logos').innerHTML=list.map((x)=>'<button type="button" class="logo '+(x===selected?'selected':'')+'" title="'+x.name+'" aria-label="'+x.name+'">'+x.emoji+'</button>').join('');[...$('logos').children].forEach((b,i)=>b.onclick=()=>{selected=list[i];$('chosenIcon').textContent=selected.emoji;$('chosenName').textContent=selected.name;$('logoValue').value=selected.emoji;$('logoModal').classList.remove('open')})}
+$('openLogos').onclick=()=>{$('logoModal').classList.add('open');draw()};$('closeLogos').onclick=()=>$('logoModal').classList.remove('open');$('logoModal').onclick=e=>{if(e.target===$('logoModal'))$('logoModal').classList.remove('open')};
+const fa=/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+$('clubName').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF\s‌]/g,'')});
+$('signup').onsubmit=e=>{e.preventDefault();const name=$('clubName').value.trim(),email=$('signupEmail').value.trim().toLowerCase(),pw=$('signupPassword').value,cp=$('confirmPassword').value;let msg='';if(!name||!fa.test(name))msg='نام باشگاه باید فارسی باشد.';else if(pw.length<8)msg='رمز عبور باید حداقل ۸ نویسه داشته باشد.';else if(pw!==cp)msg='رمز عبور و تکرار آن یکسان نیستند.';else if(!email)msg='ایمیل معتبر وارد کن.';else msg='فرم از نظر ظاهری معتبر است؛ برای ارسال واقعی کد و جلوگیری سراسری از ایمیل تکراری، اتصال سرویس احراز هویت سرور لازم است.';$('signupMsg').textContent=msg;if(!msg)show('verify');else toast(msg)};
+$('verify').onsubmit=e=>{e.preventDefault();$('verifyMsg').textContent='تأیید واقعی هنوز فعال نیست؛ ابتدا سرویس ایمیل و احراز هویت سرور باید متصل شود.'};
+$('login').onsubmit=e=>{e.preventDefault();$('loginMsg').textContent='ورود واقعی هنوز فعال نیست؛ اتصال سرویس احراز هویت سرور لازم است.'};
+$('forgot').onclick=()=>toast('بازیابی رمز عبور پس از اتصال سرویس ایمیل فعال می‌شود.');
+$('backSignup').onclick=()=>show('signup');
+</script></body></html>
